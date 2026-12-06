@@ -1,0 +1,55 @@
+---
+import Pill from "./Pill.astro";
+import Row from "./Row.astro";
+import { forSale, forSaleFeatured, forSaleLive, label, money, saleHref } from "../lib/items";
+
+const SELL_URL = "https://tally.so/r/PR57pd";
+const num = (i: number) => String(i + 1).padStart(2, "0");
+const external = (href: string) => href.startsWith("http");
+---
+
+<aside aria-labelledby="t-sale" class="text-xs leading-[1.55]">
+  <h2 id="t-sale" class="mb-2.5 text-xs font-normal text-muted">$ ls ./for-sale --featured</h2>
+  {
+    forSaleFeatured.length > 0 && (
+      <div class="mb-10 flex flex-col gap-1">
+        {forSaleFeatured.map((p) => (
+          <Pill
+            href={saleHref(p)}
+            external={external(saleHref(p))}
+            rel="noopener"
+            tone={p.sale!.is_promoted ? "sale" : "featured"}
+            name={p.title}
+            sub={`${money(p.sale!.mrr)} MRR`}
+            right={`${money(p.sale!.price)} · ${p.sale!.is_promoted ? "sponsored" : "featured"}`}
+          />
+        ))}
+      </div>
+    )
+  }
+  <div class="flex items-baseline justify-between border-b border-rule pb-3 text-[11px] text-muted">
+    <p>FOR SALE <span class="text-accent">· {forSaleLive.length} live</span></p>
+    <span>MRR · asking</span>
+  </div>
+  {
+    forSale.map((p, i) => (
+      <Row
+        num={num(i)}
+        href={saleHref(p)}
+        title={p.title}
+        tag={label(p)}
+        meta={[
+          { text: `${money(p.sale!.mrr)} MRR` },
+          p.sale!.status === "sold" ? { text: "sold", accent: true } : { text: money(p.sale!.price) },
+        ]}
+      />
+    ))
+  }
+  {
+    forSale.length === 0 && (
+      <p class="border-b border-line py-2.5 text-muted">
+        No project for sale yet. Selling yours? <a href={SELL_URL} target="_blank" rel="noopener" class="no-underline">[ + sell ]</a>
+      </p>
+    )
+  }
+</aside>

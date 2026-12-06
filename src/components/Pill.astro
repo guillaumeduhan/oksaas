@@ -1,0 +1,29 @@
+---
+// Tinted highlight row: sponsored (yellow), featured (green) or sponsored sale (purple).
+interface Props {
+  href: string;
+  rel?: string;
+  external?: boolean;
+  tone: "sponsored" | "featured" | "sale";
+  name: string;
+  sub: string;
+  right: string;
+}
+
+const { href, rel, external = true, tone, name, sub, right } = Astro.props;
+const tones = {
+  sponsored: "bg-sponsored-bg text-sponsored hover:bg-sponsored-bg-hover hover:text-sponsored",
+  featured: "bg-accent-bg text-accent hover:bg-accent-bg-hover hover:text-accent",
+  sale: "bg-sale-bg text-sale hover:bg-sale-bg-hover hover:text-sale",
+};
+---
+
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={rel}
+  class:list={["flex justify-between gap-2.5 px-3 py-[9px] no-underline", tones[tone]]}
+>
+  <span class="min-w-0 truncate">{name} <span class="text-subtle">— {sub}</span></span>
+  <span class="flex-none">{right} ↗</span>
+</a>

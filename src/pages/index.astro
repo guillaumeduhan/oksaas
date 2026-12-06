@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Categories from "../components/Categories.astro";
 import Featured from "../components/Featured.astro";
+import ForSale from "../components/ForSale.astro";
 import Hero from "../components/Hero.astro";
 import List from "../components/List.astro";
 import { SITE, itemHref, pageCount, pageItems } from "../lib/items";
@@ -10,6 +11,9 @@ const items = pageItems(1);
 ---
 
 <Layout
+  wide
+  title="OkSaaS — Launch it. Grow it. Sell it."
+  description="OkSaaS lists the newest SaaS launches and the SaaS projects for sale. Launch yours for free with a dofollow backlink, or list it for sale."
   jsonLd={[
     {
       "@type": "ItemList",
@@ -24,10 +28,17 @@ const items = pageItems(1);
     },
   ]}
 >
-  <Hero>
-    <p class="text-muted">For agents: <a href="/agents.md">/agents.md</a></p>
+  <Hero center title="Launch it. Grow it. Sell it." subtitle="22,944 visitors last week.">
+    For agents: <a href="/agents.md">/agents.md</a>
   </Hero>
-  <Featured />
-  <Categories />
-  <List items={items} page={1} pageCount={pageCount} />
+  <div class="flex flex-wrap items-start gap-14">
+    <div class="min-w-0 flex-[1_1_420px]">
+      <Featured />
+      <Categories />
+      <List items={items} page={1} pageCount={pageCount} />
+    </div>
+    <div class="min-w-0 flex-[1_1_420px]">
+      <ForSale />
+    </div>
+  </div>
 </Layout>

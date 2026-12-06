@@ -1,16 +1,37 @@
 ---
 interface Props {
   title?: string;
+  /** Homepage style: centered, smaller type. */
+  center?: boolean;
+  subtitle?: string;
 }
 
-const { title = "The best SaaS drop, every week." } = Astro.props;
+const {
+  title = "The best SaaS drop, every week.",
+  center = false,
+  subtitle = "22,944 visitors last week. Free launch, free backlink.",
+} = Astro.props;
 ---
 
-<section class="flex flex-col gap-3">
-  <p class="text-muted">$ cat about.txt</p>
-  <h1 class="text-3xl leading-10 font-bold text-white">
-    {title}<span class="cursor-blink text-accent" aria-hidden="true">█</span>
-  </h1>
-  <p class="text-subtle">22,944 visitors last week. Free launch, free backlink.</p>
-  <slot />
-</section>
+{
+  center ? (
+    <section class="text-center text-xs leading-[1.55]">
+      <p class="mb-2.5 text-muted">$ cat about.txt</p>
+      <h1 class="mb-4 text-[32px] leading-[0.95] font-semibold tracking-[-0.01em] text-white">
+        {title}
+        <span class="cursor-blink ml-1 inline-block h-7 w-4 bg-accent align-[-4px]" aria-hidden="true" />
+      </h1>
+      <p class="mb-1.5 text-subtle">{subtitle}</p>
+      <div class="text-muted"><slot /></div>
+    </section>
+  ) : (
+    <section class="flex flex-col gap-3">
+      <p class="text-muted">$ cat about.txt</p>
+      <h1 class="text-3xl leading-10 font-bold text-white">
+        {title}<span class="cursor-blink text-accent" aria-hidden="true">█</span>
+      </h1>
+      <p class="text-subtle">{subtitle}</p>
+      <slot />
+    </section>
+  )
+}
