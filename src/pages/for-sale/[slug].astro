@@ -173,12 +173,28 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
         </p>
         {
           !sold && (
-            <a
-              href={contactHref(item)}
-              class="block bg-sale px-4 py-3 text-center text-[13px] font-semibold text-bg no-underline hover:bg-sale/85 hover:text-bg"
-            >
-              Contact the seller ✉
-            </a>
+            <details class="group">
+              <summary class="block cursor-pointer list-none bg-sale px-4 py-3 text-center text-[13px] font-semibold text-bg select-none hover:bg-sale/85 [&::-webkit-details-marker]:hidden">
+                <span class="group-open:hidden">Contact the seller ✉</span>
+                <span class="hidden group-open:inline">Contact the seller ✕</span>
+              </summary>
+              <div class="flex flex-col gap-3 border border-t-0 border-sale/40 bg-sale-bg p-4">
+                <p class="text-body">
+                  Write to <strong class="font-semibold text-white">{SALES_EMAIL}</strong> with a few words about you.
+                  We put you in touch with the seller of {item.title}.
+                </p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2">
+                  <a href={contactHref(item)} class="text-sale no-underline hover:text-sale">[ open my mail app ✉ ]</a>
+                  <button
+                    type="button"
+                    data-copy={SALES_EMAIL}
+                    class="cursor-pointer text-sale outline-none hover:text-white"
+                  >
+                    [ copy address ]
+                  </button>
+                </div>
+              </div>
+            </details>
           )
         }
         <a href={outboundHref(item)} target="_blank" rel={outboundRel(item)} class="text-center no-underline">
@@ -224,3 +240,15 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
     )
   }
 </Layout>
+
+<script>
+  // « copy address » → clipboard, with a short confirmation in place of the label.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    btn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+      const label = btn.textContent;
+      btn.textContent = "[ copied ✓ ]";
+      setTimeout(() => (btn.textContent = label), 1500);
+    });
+  }
+</script>
