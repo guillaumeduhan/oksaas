@@ -118,7 +118,7 @@ launches column (and its featured block) but keep their product page. Each one a
 "sale": {
   "price": 145000,        // asking price, USD ("Expected Selling Price" in Tally)
   "status": "live",       // "live" | "sold" (sold rows show a green "sold" instead of the price)
-  "mrr": 4200,            // optional: monthly recurring revenue, USD — only if the seller gave it (shows "MRR n/a" otherwise)
+  "mrr": 4200,            // monthly recurring revenue, USD — "MRR" question of the Tally form (required since 2026-12-06; omit if unknown, shows "not disclosed")
   "listed_at": "2026-12-06T10:00:00Z", // optional: Tally submission date
   "is_promoted": false,   // optional: purple "sponsored" block — plan "Listing + Promote ($99 / 1 year)"
   "is_featured": false    // optional: green "featured" block — plan "Listing + Feature ($29 / 30 days)"
