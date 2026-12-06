@@ -1,9 +1,10 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import Row from "../../components/Row.astro";
-import { categoryBySlug } from "../../lib/categories";
+import { categoryBySlug, categoryHref } from "../../lib/categories";
 import {
   SALES_EMAIL,
+  SELL_URL,
   SITE,
   contactHref,
   domain,
@@ -31,23 +32,34 @@ const path = saleHref(item);
 const summary = item.description?.trim() || `${item.title} is a SaaS project for sale on OkSaaS.`;
 const category = item.category && item.category !== "other" ? categoryBySlug.get(item.category) : undefined;
 const listed = sale.listed_at ?? item.created_at;
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+const badge = sale.is_promoted ? "sponsored" : sale.is_featured ? "featured" : undefined;
 
 const title = `${item.title} for sale — ${sold ? "sold" : `asking ${money(sale.price)}`} | OkSaaS`;
-const description = `${item.title} (${label(item)}) is ${sold ? "sold" : `for sale for ${money(sale.price)}`}${
+const description = `${item.title} (${label(item)}) is ${sold ? "sold" : `for sale for ${usd(sale.price)}`}${
   sale.mrr != null ? `, ${money(sale.mrr)} MRR` : ""
 }. ${summary}`.slice(0, 155);
 
-const stats = [
-  { k: "Asking price", v: sold ? "sold" : money(sale.price), accent: sold },
-  { k: "MRR", v: sale.mrr != null ? money(sale.mrr) : "n/a" },
+const facts = [
+  { k: "MRR", v: sale.mrr != null ? `${usd(sale.mrr)} / mo` : "not disclosed", dim: sale.mrr == null },
   { k: "Listed", v: formatDate(listed) },
-  { k: "Category", v: category?.name ?? label(item) },
+  { k: "Type", v: label(item) },
+  { k: "Category", v: category?.name ?? "—", href: category ? categoryHref(category.slug) : undefined },
+  { k: "Website", v: host, href: outboundHref(item), external: true },
+];
+
+const steps = [
+  `Write to ${SALES_EMAIL} with a few words about you.`,
+  "We introduce you to the seller by e-mail.",
+  "You check the numbers and close the deal together. No commission.",
 ];
 
 const others = forSale.filter((i) => i.id !== item.id).slice(0, 10);
+const num = (i: number) => String(i + 1).padStart(2, "0");
 ---
 
 <Layout
+  wide
   title={title}
   description={description}
   path={path}
@@ -68,80 +80,153 @@ const others = forSale.filter((i) => i.id !== item.id).slice(0, 10);
     },
   ]}
 >
-  <article class="flex flex-col gap-6">
-    <nav class="text-sm text-muted">
-      <a href="/" class="no-underline">~</a> / for-sale / <span class="text-subtle">{item.slug}</span>
-    </nav>
+  <nav class="text-muted">
+    <a href="/" class="no-underline">~</a> / for-sale / <span class="text-subtle">{item.slug}</span>
+  </nav>
 
+  <header class="flex max-w-[860px] flex-col gap-6">
     <div class="flex items-center gap-5">
       {
         item.image_url?.startsWith("http") && (
           <img
             src={item.image_url}
             alt={`${item.title} logo`}
-            width="64"
-            height="64"
-            class="size-16 flex-none rounded-lg border border-line bg-row-hover object-contain"
+            width="72"
+            height="72"
+            class="size-14 flex-none rounded-xl border border-rule bg-row-hover object-contain sm:size-[72px]"
             onerror="this.remove()"
           />
         )
       }
-      <div class="flex min-w-0 flex-col gap-1">
-        <h1 class="font-display text-4xl leading-[44px] font-bold break-words text-white">{item.title}</h1>
-        <p class="text-sm text-dim">
-          <span class:list={[sold ? "text-accent" : "text-sale"]}>{sold ? "sold" : "for sale"}</span>
-          {" · "}<span class="text-subtle">{label(item)}</span> · {host}
+      <div class="flex min-w-0 flex-col gap-2">
+        <p class="text-muted">$ cat ./for-sale/{item.slug}.txt</p>
+        <h1 class="font-display text-[32px] leading-none font-semibold tracking-[-0.01em] text-white sm:text-[40px]">
+          {item.title}
+        </h1>
+        <p class="flex flex-wrap items-center gap-x-2 text-[13px]">
+          <span class:list={[sold ? "text-accent" : "text-sale"]}>{sold ? "● sold" : "● for sale"}</span>
+          {badge && <span class:list={["px-1.5", badge === "sponsored" ? "bg-sale-bg text-sale" : "bg-accent-bg text-accent"]}>{badge}</span>}
+          <span class="text-subtle">{label(item)}</span>
         </p>
       </div>
     </div>
+    <p class="font-display text-xl leading-8 whitespace-pre-line text-soft">{summary}</p>
+  </header>
 
-    <dl class="grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
-      {
-        stats.map((s) => (
-          <div class="flex flex-col gap-1 bg-bg px-4 py-3">
-            <dt class="text-xs text-muted">{s.k}</dt>
-            <dd class:list={["font-display text-lg font-medium", s.accent ? "text-accent" : "text-white"]}>{s.v}</dd>
-          </div>
-        ))
-      }
-    </dl>
+  <div class="flex flex-wrap items-start gap-14">
+    <!-- Left: the project -->
+    <article class="flex min-w-0 flex-[2_1_480px] flex-col gap-8">
+      <section aria-labelledby="t-facts">
+        <h2 id="t-facts" class="border-b border-rule pb-3 text-[11px] font-normal text-muted">AT A GLANCE</h2>
+        <dl>
+          {
+            facts.map((f) => (
+              <div class="grid grid-cols-[120px_minmax(0,1fr)] gap-4 border-b border-line py-2.5">
+                <dt class="text-muted">{f.k}</dt>
+                <dd class:list={["truncate text-[13px]", f.dim ? "text-muted" : "text-[#f5f5f5]"]}>
+                  {f.href ? (
+                    <a
+                      href={f.href}
+                      target={f.external ? "_blank" : undefined}
+                      rel={f.external ? outboundRel(item) : undefined}
+                      class="no-underline"
+                    >
+                      {f.v}
+                      {f.external && " ↗"}
+                    </a>
+                  ) : (
+                    f.v
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
 
-    <p class="text-lg leading-8 whitespace-pre-line text-soft">{summary}</p>
-
-    <div class="flex flex-wrap gap-x-6 gap-y-2">
       {
         !sold && (
-          <a href={contactHref(item)} class="bg-sale-bg px-3 py-2 text-sale no-underline hover:bg-sale-bg-hover hover:text-sale">
-            [ contact the seller ✉ ]
-          </a>
+          <section aria-labelledby="t-how">
+            <h2 id="t-how" class="border-b border-rule pb-3 text-[11px] font-normal text-muted">HOW BUYING WORKS</h2>
+            <ol>
+              {steps.map((s, i) => (
+                <li class="grid grid-cols-[28px_minmax(0,1fr)] gap-2 border-b border-line py-2.5">
+                  <span class="text-muted">{num(i)}</span>
+                  <span class="text-body">{s}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
         )
       }
-      <a href={outboundHref(item)} target="_blank" rel={outboundRel(item)} class="self-center no-underline">
-        [ visit {host} ↗ ]
-      </a>
-      <a href={itemHref(item)} class="self-center no-underline">[ product page → ]</a>
-    </div>
+    </article>
 
-    {
-      !sold && (
-        <p class="text-sm text-muted">
-          Write to <a href={contactHref(item)} class="no-underline">{SALES_EMAIL}</a>: we put you in touch with the seller.
-          No commission. Figures are declared by the seller; check them before you buy.
+    <!-- Right: the deal -->
+    <aside class="order-first flex min-w-0 flex-[1_1_300px] flex-col gap-10 lg:order-none">
+      <div class="flex flex-col gap-4 border border-rule p-5">
+        <p class="text-[11px] text-muted">{sold ? "STATUS" : "ASKING PRICE"}</p>
+        <p class:list={["font-display text-[40px] leading-none font-semibold", sold ? "text-accent" : "text-white"]}>
+          {sold ? "Sold" : usd(sale.price)}
         </p>
-      )
-    }
-  </article>
+        <p class="text-muted">
+          {sale.mrr != null ? `${mrrText(sale)} · ` : ""}listed {formatDate(listed)}
+        </p>
+        {
+          !sold && (
+            <details class="group">
+              <summary class="block cursor-pointer list-none bg-sale px-4 py-3 text-center text-[13px] font-semibold text-bg select-none hover:bg-sale/85 [&::-webkit-details-marker]:hidden">
+                <span class="group-open:hidden">Contact the seller ✉</span>
+                <span class="hidden group-open:inline">Contact the seller ✕</span>
+              </summary>
+              <div class="flex flex-col gap-3 border border-t-0 border-sale/40 bg-sale-bg p-4">
+                <p class="text-body">
+                  Write to <strong class="font-semibold text-white">{SALES_EMAIL}</strong> with a few words about you.
+                  We put you in touch with the seller of {item.title}.
+                </p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2">
+                  <a href={contactHref(item)} class="text-sale no-underline hover:text-sale">[ open my mail app ✉ ]</a>
+                  <button
+                    type="button"
+                    data-copy={SALES_EMAIL}
+                    class="cursor-pointer text-sale outline-none hover:text-white"
+                  >
+                    [ copy address ]
+                  </button>
+                </div>
+              </div>
+            </details>
+          )
+        }
+        <a href={outboundHref(item)} target="_blank" rel={outboundRel(item)} class="text-center no-underline">
+          [ visit {host} ↗ ]
+        </a>
+        {
+          !sold && (
+            <p class="text-[11px] leading-[1.6] text-muted">
+              No commission. Figures are declared by the seller: check them before you buy.
+            </p>
+          )
+        }
+      </div>
+
+      <div class="flex flex-col gap-2 text-muted">
+        <p>Selling a SaaS too?</p>
+        <a href={SELL_URL} target="_blank" rel="noopener" class="no-underline">[ + list yours for sale ]</a>
+        <a href={itemHref(item)} class="no-underline">[ {item.title} launch page → ]</a>
+      </div>
+    </aside>
+  </div>
 
   {
     others.length > 0 && (
-      <section aria-labelledby="more" class="text-xs leading-[1.55]">
+      <section aria-labelledby="more">
         <div class="flex items-baseline justify-between border-b border-rule pb-3 text-[11px] text-muted">
           <h2 id="more" class="font-normal">MORE SAAS FOR SALE</h2>
           <span>MRR · asking</span>
         </div>
         {others.map((p, i) => (
           <Row
-            num={String(i + 1).padStart(2, "0")}
+            num={num(i)}
             href={saleHref(p)}
             title={p.title}
             tag={label(p)}
@@ -154,5 +239,16 @@ const others = forSale.filter((i) => i.id !== item.id).slice(0, 10);
       </section>
     )
   }
-
 </Layout>
+
+<script>
+  // « copy address » → clipboard, with a short confirmation in place of the label.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    btn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+      const label = btn.textContent;
+      btn.textContent = "[ copied ✓ ]";
+      setTimeout(() => (btn.textContent = label), 1500);
+    });
+  }
+</script>
