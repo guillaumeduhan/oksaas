@@ -1,15 +1,16 @@
 # OkSaaS
 
-> Discover the best SaaS tools, indie products, and startups. A curated directory to find your next favorite tool.
+> Launch it. Grow it. Sell it. Discover the best SaaS tools, indie products and startups, and SaaS projects for sale.
 
 ## About
 
-OkSaaS is a curated directory of SaaS products, indie tools, and startups. Makers submit their products and get listed with a description, logo, and backlink. Users browse, discover, and filter tools by category and recency.
+OkSaaS is a curated directory of SaaS products, indie tools, and startups. Makers submit their products and get listed with a description, logo, and backlink. Users browse, discover, and filter tools by category and recency. Owners can also list a SaaS for sale, shown with its MRR and asking price.
 
 ## Features
 
 - **Curated Directory**: Browse hundreds of SaaS products and tools
 - **Free Submissions**: Makers can submit their product with a dofollow backlink
+- **SaaS for Sale**: Running SaaS projects listed with MRR and asking price (form: https://tally.so/r/PR57pd)
 - **Promoted & Featured Listings**: Highlighted placement for selected products
 - **Filtering**: Filter by time period (last week, last 3 months, last 6 months, all time)
 - **SEO-Friendly**: Each listing includes a dofollow backlink to the product
@@ -20,6 +21,7 @@ OkSaaS is a curated directory of SaaS products, indie tools, and startups. Maker
 2. Products are reviewed and added to the directory
 3. Each product gets a listing with logo, description, and link
 4. Users browse and discover new tools
+5. Owners who want to sell list their SaaS through the sell form; it appears in the "for sale" column of the homepage
 
 ## Categories
 

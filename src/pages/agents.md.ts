@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { categories, categoryHref } from "../lib/categories";
-import { SITE, itemHref, items, itemsInCategory, label, latest } from "../lib/items";
+import { SITE, forSale, forSaleLive, itemHref, items, itemsInCategory, label, latest, money, saleHref } from "../lib/items";
 
 // /agents.md — what oksaas.co is and how an AI agent should use it. Rebuilt with the site, so counts stay current.
 export const GET: APIRoute = () => {
@@ -11,10 +11,11 @@ export const GET: APIRoute = () => {
 
   const body = `# oksaas.co — for agents
 
-> oksaas.co is a curated directory of SaaS products, indie tools and startup launches. Makers list their product for free and get a dofollow backlink; people come to discover new tools by category or by recency.
+> oksaas.co — Launch it. Grow it. Sell it. A curated directory of SaaS products, indie tools and startup launches, plus a list of SaaS projects for sale. Makers list their product for free and get a dofollow backlink; people come to discover new tools by category or by recency, or to buy a running SaaS.
 
 - Site: ${SITE}
-- Listings: ${items.length} products, newest added ${latest[0]?.created_at.slice(0, 10) ?? "—"}
+- Listings: ${items.length - forSale.length} products, newest added ${latest[0]?.created_at.slice(0, 10) ?? "—"}
+- For sale: ${forSaleLive.length} live
 - Updated: several times a week, in batches
 - Also: [llms.txt](${SITE}/llms.txt) · [sitemap.xml](${SITE}/sitemap.xml)
 
@@ -24,12 +25,14 @@ export const GET: APIRoute = () => {
 - **Read one product**: every product has its own page with description, product type, launch date, outbound link and alternatives in the same category.
 - **Follow new launches**: the homepage lists the latest launches (20 per page, then \`/page/2\`, \`/page/3\`…).
 - **Submit a product** (for a maker, with their consent): fill the form at https://tally.so/r/gDbJaO — contact email, product name, short description, URL and a square logo URL. The free plan is "Listing + Backlink Dofollow". Listings are reviewed by hand before they go live. Submit each product once.
+- **Sell a SaaS** (for its owner, with their consent): fill the form at https://tally.so/r/PR57pd. Listings for sale show the monthly recurring revenue (MRR) and the asking price declared by the seller, and are reviewed by hand.
+- **Find a SaaS to buy**: the homepage's right column lists every project for sale (MRR, asking price, or "sold").
 
 ## URL structure
 
 | Page | URL |
 | :--- | :--- |
-| Latest launches | \`${SITE}/\` then \`/page/<n>\` |
+| Latest launches + for sale | \`${SITE}/\` then \`/page/<n>\` (launches only) |
 | Category | \`${SITE}/category/<slug>\` |
 | Product | \`${SITE}/saas/<slug>\` |
 
@@ -45,6 +48,20 @@ ${latest
   .slice(0, 20)
   .map((i) => `- [${i.title}](${SITE}${itemHref(i)}) — ${label(i)}`)
   .join("\n")}
+
+## For sale
+
+${
+  forSale.length
+    ? forSale
+        .map((i) => {
+          const href = saleHref(i).startsWith("http") ? saleHref(i) : `${SITE}${saleHref(i)}`;
+          const status = i.sale!.status === "sold" ? "sold" : `asking ${money(i.sale!.price)}`;
+          return `- [${i.title}](${href}) — ${label(i)} · ${money(i.sale!.mrr)} MRR · ${status}`;
+        })
+        .join("\n")
+    : "No project for sale yet. Owners can list one at https://tally.so/r/PR57pd."
+}
 
 ## Contact
 
