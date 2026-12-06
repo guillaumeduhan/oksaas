@@ -110,19 +110,22 @@ https://fleetbell.com
 ## Projects for sale (`sale` key)
 
 The homepage right column ("for sale") lists every entry of `data.json` that has a `sale` object. Such entries leave the
-launches column (and its featured block) but keep their product page, which shows the sale line.
-Sellers come from the Tally form https://tally.so/r/PR57pd (`[ + sell ]` in the header).
+launches column (and its featured block) but keep their product page. Each one also gets a page at `/for-sale/<slug>`
+(asking price, MRR, listing date, category, description, contact button). Buyers write to `sales@mail.oksaas.co`
+(Resend Receiving on mail.oksaas.co) and Guillaume puts them in touch with the seller — the seller's email is never shown.
 
 ```json
 "sale": {
-  "mrr": 4200,            // monthly recurring revenue, USD
-  "price": 145000,        // asking price, USD
+  "price": 145000,        // asking price, USD ("Expected Selling Price" in Tally)
   "status": "live",       // "live" | "sold" (sold rows show a green "sold" instead of the price)
-  "link": "https://…",    // optional: where buyers go (listing/contact); defaults to the product page
-  "is_promoted": false,   // optional: purple "sponsored" block on top of the column
-  "is_featured": false    // optional: green "featured" block on top of the column
+  "mrr": 4200,            // optional: monthly recurring revenue, USD — only if the seller gave it (shows "MRR n/a" otherwise)
+  "listed_at": "2026-12-06T10:00:00Z", // optional: Tally submission date
+  "is_promoted": false,   // optional: purple "sponsored" block — plan "Listing + Promote ($99 / 1 year)"
+  "is_featured": false    // optional: green "featured" block — plan "Listing + Feature ($29 / 30 days)"
 }
 ```
 
-To put an existing listing up for sale, add `sale` to its entry (keep its `id`). For a new project, add a full entry
-(same schema as above) plus `sale`. Never invent MRR or prices: only what the seller declared.
+Sellers fill the Tally form https://tally.so/r/PR57pd (`[ + sell ]` in the header):
+`node scripts/tally-sale-pull.mjs > <scratchpad>/sales.json` lists the submissions not yet for sale. When `existing_id`
+is set, add `sale` to that entry (keep its `id`); otherwise add a full entry (schema above, category + tag) plus `sale`.
+Set `is_promoted` / `is_featured` only once the paid plan is confirmed. Never invent MRR or prices: only what the seller declared.

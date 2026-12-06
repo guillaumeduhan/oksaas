@@ -1,7 +1,7 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import { categoryBySlug, categoryHref } from "../../lib/categories";
-import { SITE, domain, money, formatDate, itemHref, items, itemsInCategory, label, latest, outboundHref, outboundRel, type Item } from "../../lib/items";
+import { SITE, domain, money, mrrText, saleHref, formatDate, itemHref, items, itemsInCategory, label, latest, outboundHref, outboundRel, type Item } from "../../lib/items";
 
 export function getStaticPaths() {
   return items.map((item) => ({ params: { slug: item.slug }, props: { item } }));
@@ -103,18 +103,10 @@ const alternatives = byDistance(category ? itemsInCategory(category.slug) : late
 
     {
       item.sale && (
-        <p class="self-start bg-sale-bg px-3 py-2 text-sale">
-          {item.sale.status === "sold" ? "Sold" : "For sale"} · {money(item.sale.mrr)} MRR
-          {item.sale.status === "live" && <> · asking {money(item.sale.price)}</>}
-          {item.sale.status === "live" && item.sale.link && (
-            <>
-              {" · "}
-              <a href={item.sale.link} target="_blank" rel="noopener" class="text-sale no-underline">
-                [ contact seller ↗ ]
-              </a>
-            </>
-          )}
-        </p>
+        <a href={saleHref(item)} class="self-start bg-sale-bg px-3 py-2 text-sale no-underline hover:bg-sale-bg-hover hover:text-sale">
+          {item.sale.status === "sold" ? "Sold" : "For sale"} · {mrrText(item.sale)}
+          {item.sale.status === "live" && <> · asking {money(item.sale.price)}</>} →
+        </a>
       )
     }
 

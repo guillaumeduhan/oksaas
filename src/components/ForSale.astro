@@ -1,11 +1,9 @@
 ---
 import Pill from "./Pill.astro";
 import Row from "./Row.astro";
-import { forSale, forSaleFeatured, forSaleLive, label, money, saleHref } from "../lib/items";
+import { SELL_URL, forSale, forSaleFeatured, forSaleLive, label, money, mrrText, saleHref } from "../lib/items";
 
-const SELL_URL = "https://tally.so/r/PR57pd";
 const num = (i: number) => String(i + 1).padStart(2, "0");
-const external = (href: string) => href.startsWith("http");
 ---
 
 <aside aria-labelledby="t-sale" class="text-xs leading-[1.55]">
@@ -16,11 +14,10 @@ const external = (href: string) => href.startsWith("http");
         {forSaleFeatured.map((p) => (
           <Pill
             href={saleHref(p)}
-            external={external(saleHref(p))}
-            rel="noopener"
+            external={false}
             tone={p.sale!.is_promoted ? "sale" : "featured"}
             name={p.title}
-            sub={`${money(p.sale!.mrr)} MRR`}
+            sub={p.sale!.mrr != null ? mrrText(p.sale!) : label(p)}
             right={`${money(p.sale!.price)} · ${p.sale!.is_promoted ? "sponsored" : "featured"}`}
           />
         ))}
@@ -39,7 +36,7 @@ const external = (href: string) => href.startsWith("http");
         title={p.title}
         tag={label(p)}
         meta={[
-          { text: `${money(p.sale!.mrr)} MRR` },
+          { text: mrrText(p.sale!) },
           p.sale!.status === "sold" ? { text: "sold", accent: true } : { text: money(p.sale!.price) },
         ]}
       />
