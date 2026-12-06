@@ -2322,7 +2322,13 @@
     "is_promoted": false,
     "is_featured": false,
     "likes_count": 0,
-    "email": "hey@mikecaps.io"
+    "email": "hey@mikecaps.io",
+    "sale": {
+      "price": 5000,
+      "status": "live",
+      "listed_at": "2026-12-06T20:19:38Z",
+      "is_featured": true
+    }
   },
   {
     "id": "c1a2c3a4-o5t6-7890-caca-otool0000001",
