@@ -1,0 +1,48 @@
+---
+// One numbered listing row: number, name — type, meta columns, ↗.
+interface Props {
+  num: string;
+  /** Page the name links to. */
+  href: string;
+  title: string;
+  tag: string;
+  /** Right-aligned meta cells (e.g. "2h ago", or MRR + price). */
+  meta: { text: string; accent?: boolean }[];
+  /** Outbound link for the ↗; omitted when the whole row already leads out. */
+  out?: { href: string; rel: string; label: string };
+}
+
+const { num, href, title, tag, meta, out } = Astro.props;
+const cols = ["28px", "minmax(0,1fr)", ...meta.map((_, i) => (i === 0 ? "auto" : "64px")), "14px"].join(" ");
+---
+
+<div class="group relative grid items-baseline gap-2 border-b border-line py-2.5 text-muted" style={`grid-template-columns:${cols}`}>
+  <span>{num}</span>
+  <span class="truncate">
+    <a
+      href={href}
+      class="font-display text-[13px] font-medium text-[#f5f5f5] no-underline group-hover:text-accent after:absolute after:inset-0"
+    >{title}</a>
+    <span class="text-[11px]">— {tag}</span>
+  </span>
+  {
+    meta.map((m, i) => (
+      <span class:list={["whitespace-nowrap", i > 0 && "text-right", m.accent && "text-accent"]}>{m.text}</span>
+    ))
+  }
+  {
+    out ? (
+      <a
+        href={out.href}
+        target="_blank"
+        rel={out.rel}
+        aria-label={out.label}
+        class="relative z-10 text-muted no-underline transition-transform duration-[120ms] hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-accent"
+      >
+        ↗
+      </a>
+    ) : (
+      <span aria-hidden="true">↗</span>
+    )
+  }
+</div>

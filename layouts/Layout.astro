@@ -13,6 +13,8 @@ interface Props {
   ogType?: "website" | "article";
   /** Extra JSON-LD objects for this page. */
   jsonLd?: object[];
+  /** Two-column homepage width. */
+  wide?: boolean;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   path = "/",
   ogType = "website",
   jsonLd = [],
+  wide = false,
 } = Astro.props;
 const url = `${SITE}${path}`;
 const image = `${SITE}/og-image.png`; // 1200x630
@@ -93,7 +96,12 @@ const image = `${SITE}/og-image.png`; // 1200x630
   </head>
 
   <body>
-    <main class="mx-auto flex max-w-[880px] flex-col gap-14 px-6 pt-14 pb-20">
+    <main
+      class:list={[
+        "mx-auto flex flex-col",
+        wide ? "max-w-[1400px] gap-12 px-8 pt-10 pb-[72px] text-xs leading-[1.55]" : "max-w-[880px] gap-14 px-6 pt-14 pb-20",
+      ]}
+    >
       <Header />
       <slot />
       <Footer />

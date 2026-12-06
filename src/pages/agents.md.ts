@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
 
 - **Find a tool for a need**: browse a category page, each lists every product of that kind, newest first, with a short description and product type.
 - **Read one product**: every product has its own page with description, product type, launch date, outbound link and alternatives in the same category.
-- **Follow new launches**: the homepage lists the latest launches (50 per page, then \`/page/2\`, \`/page/3\`…).
+- **Follow new launches**: the homepage lists the latest launches (20 per page, then \`/page/2\`, \`/page/3\`…).
 - **Submit a product** (for a maker, with their consent): fill the form at https://tally.so/r/gDbJaO — contact email, product name, short description, URL and a square logo URL. The free plan is "Listing + Backlink Dofollow". Listings are reviewed by hand before they go live. Submit each product once.
 
 ## URL structure

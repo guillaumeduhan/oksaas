@@ -14,11 +14,26 @@ export interface Item {
   tag?: string;
   /** Where clicks go when it differs from `url` (affiliate/referral link). `url` stays the displayed site. */
   link?: string;
+  /** Present when the project is for sale: it then shows in the "for sale" column instead of the launches. */
+  sale?: Sale;
   slug: string;
 }
 
+export interface Sale {
+  /** Monthly recurring revenue, in USD. */
+  mrr: number;
+  /** Asking price, in USD. */
+  price: number;
+  /** "sold" keeps the row with a green "sold" instead of the price. */
+  status: "live" | "sold";
+  /** Where buyers go (listing page, contact form…). Defaults to the product page. */
+  link?: string;
+  is_promoted?: boolean;
+  is_featured?: boolean;
+}
+
 export const SITE = "https://www.oksaas.co";
-export const PAGE_SIZE = 50;
+export const PAGE_SIZE = 20;
 
 function slugify(title: string): string {
   return title
@@ -52,15 +67,41 @@ const newestFirst = (a: Item, b: Item) => b.created_at.localeCompare(a.created_a
 /** Every listing of a category, newest first (sponsored and featured included). */
 export const itemsInCategory = (slug: string) => items.filter((i) => i.category === slug).sort(newestFirst);
 
+const launches = items.filter((i) => !i.sale);
+
 // Sponsored (promoted) first, then featured.
 export const featured = [
-  ...items.filter((i) => i.is_promoted),
-  ...items.filter((i) => i.is_featured && !i.is_promoted),
+  ...launches.filter((i) => i.is_promoted),
+  ...launches.filter((i) => i.is_featured && !i.is_promoted),
 ];
 
-export const latest = items
+export const latest = launches
   .filter((i) => !i.is_promoted && !i.is_featured)
   .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+
+/** Projects for sale: live ones newest first, then sold ones. */
+export const forSale = items
+  .filter((i) => i.sale)
+  .sort((a, b) => Number(a.sale!.status === "sold") - Number(b.sale!.status === "sold") || newestFirst(a, b));
+
+export const forSaleLive = forSale.filter((i) => i.sale!.status === "live");
+
+// Sponsored (promoted) first, then featured; sold projects never stay on top.
+export const forSaleFeatured = [
+  ...forSaleLive.filter((i) => i.sale!.is_promoted),
+  ...forSaleLive.filter((i) => i.sale!.is_featured && !i.sale!.is_promoted),
+];
+
+/** Where a for-sale row leads: the sale link, else the product page. */
+export const saleHref = (item: Item) => item.sale?.link ?? itemHref(item);
+
+/** $980, $1.9k, $145k, $1.2M */
+export function money(n: number): string {
+  if (n >= 1_000_000) return `$${+(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 10_000) return `$${Math.round(n / 1000)}k`;
+  if (n >= 1000) return `$${+(n / 1000).toFixed(1)}k`;
+  return `$${n}`;
+}
 
 export const pageCount = Math.max(1, Math.ceil(latest.length / PAGE_SIZE));
 

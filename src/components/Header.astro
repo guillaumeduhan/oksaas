@@ -1,10 +1,14 @@
 ---
 const SUBMIT_URL = "https://tally.so/r/gDbJaO";
+const SELL_URL = "https://tally.so/r/PR57pd";
 ---
 
-<header class="flex flex-wrap items-center justify-between gap-4">
-  <a href="/" class="font-bold text-white no-underline hover:text-white">
+<header class="flex flex-wrap items-center justify-between gap-3">
+  <a href="/" class="font-semibold text-white no-underline hover:text-white">
     oksaas<span class="text-accent">.co</span>
   </a>
-  <a href={SUBMIT_URL} target="_blank" rel="noopener" class="text-accent no-underline">[ + submit launch ]</a>
+  <nav class="flex flex-wrap gap-5">
+    <a href={SUBMIT_URL} target="_blank" rel="noopener" class="text-accent no-underline">[ + submit ]</a>
+    <a href={SELL_URL} target="_blank" rel="noopener" class="text-accent no-underline">[ + sell ]</a>
+  </nav>
 </header>
