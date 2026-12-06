@@ -1,0 +1,158 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Row from "../../components/Row.astro";
+import { categoryBySlug } from "../../lib/categories";
+import {
+  SALES_EMAIL,
+  SITE,
+  contactHref,
+  domain,
+  forSale,
+  formatDate,
+  itemHref,
+  label,
+  money,
+  mrrText,
+  outboundHref,
+  outboundRel,
+  saleHref,
+  type Item,
+} from "../../lib/items";
+
+export function getStaticPaths() {
+  return forSale.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props as { item: Item };
+const sale = item.sale!;
+const sold = sale.status === "sold";
+const host = domain(item.url);
+const path = saleHref(item);
+const summary = item.description?.trim() || `${item.title} is a SaaS project for sale on OkSaaS.`;
+const category = item.category && item.category !== "other" ? categoryBySlug.get(item.category) : undefined;
+const listed = sale.listed_at ?? item.created_at;
+
+const title = `${item.title} for sale — ${sold ? "sold" : `asking ${money(sale.price)}`} | OkSaaS`;
+const description = `${item.title} (${label(item)}) is ${sold ? "sold" : `for sale for ${money(sale.price)}`}${
+  sale.mrr != null ? `, ${money(sale.mrr)} MRR` : ""
+}. ${summary}`.slice(0, 155);
+
+const stats = [
+  { k: "Asking price", v: sold ? "sold" : money(sale.price), accent: sold },
+  { k: "MRR", v: sale.mrr != null ? money(sale.mrr) : "n/a" },
+  { k: "Listed", v: formatDate(listed) },
+  { k: "Category", v: category?.name ?? label(item) },
+];
+
+const others = forSale.filter((i) => i.id !== item.id).slice(0, 10);
+---
+
+<Layout
+  title={title}
+  description={description}
+  path={path}
+  ogType="article"
+  jsonLd={[
+    {
+      "@type": "Product",
+      name: item.title,
+      description: summary,
+      url: `${SITE}${path}`,
+      ...(item.image_url?.startsWith("http") ? { image: item.image_url } : {}),
+      offers: {
+        "@type": "Offer",
+        price: sale.price,
+        priceCurrency: "USD",
+        availability: sold ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+      },
+    },
+  ]}
+>
+  <article class="flex flex-col gap-6">
+    <nav class="text-sm text-muted">
+      <a href="/" class="no-underline">~</a> / for-sale / <span class="text-subtle">{item.slug}</span>
+    </nav>
+
+    <div class="flex items-center gap-5">
+      {
+        item.image_url?.startsWith("http") && (
+          <img
+            src={item.image_url}
+            alt={`${item.title} logo`}
+            width="64"
+            height="64"
+            class="size-16 flex-none rounded-lg border border-line bg-row-hover object-contain"
+            onerror="this.remove()"
+          />
+        )
+      }
+      <div class="flex min-w-0 flex-col gap-1">
+        <h1 class="font-display text-4xl leading-[44px] font-bold break-words text-white">{item.title}</h1>
+        <p class="text-sm text-dim">
+          <span class:list={[sold ? "text-accent" : "text-sale"]}>{sold ? "sold" : "for sale"}</span>
+          {" · "}<span class="text-subtle">{label(item)}</span> · {host}
+        </p>
+      </div>
+    </div>
+
+    <dl class="grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
+      {
+        stats.map((s) => (
+          <div class="flex flex-col gap-1 bg-bg px-4 py-3">
+            <dt class="text-xs text-muted">{s.k}</dt>
+            <dd class:list={["font-display text-lg font-medium", s.accent ? "text-accent" : "text-white"]}>{s.v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <p class="text-lg leading-8 whitespace-pre-line text-soft">{summary}</p>
+
+    <div class="flex flex-wrap gap-x-6 gap-y-2">
+      {
+        !sold && (
+          <a href={contactHref(item)} class="bg-sale-bg px-3 py-2 text-sale no-underline hover:bg-sale-bg-hover hover:text-sale">
+            [ contact the seller ✉ ]
+          </a>
+        )
+      }
+      <a href={outboundHref(item)} target="_blank" rel={outboundRel(item)} class="self-center no-underline">
+        [ visit {host} ↗ ]
+      </a>
+      <a href={itemHref(item)} class="self-center no-underline">[ product page → ]</a>
+    </div>
+
+    {
+      !sold && (
+        <p class="text-sm text-muted">
+          Write to <a href={contactHref(item)} class="no-underline">{SALES_EMAIL}</a>: we put you in touch with the seller.
+          No commission. Figures are declared by the seller; check them before you buy.
+        </p>
+      )
+    }
+  </article>
+
+  {
+    others.length > 0 && (
+      <section aria-labelledby="more" class="text-xs leading-[1.55]">
+        <div class="flex items-baseline justify-between border-b border-rule pb-3 text-[11px] text-muted">
+          <h2 id="more" class="font-normal">MORE SAAS FOR SALE</h2>
+          <span>MRR · asking</span>
+        </div>
+        {others.map((p, i) => (
+          <Row
+            num={String(i + 1).padStart(2, "0")}
+            href={saleHref(p)}
+            title={p.title}
+            tag={label(p)}
+            meta={[
+              { text: mrrText(p.sale!) },
+              p.sale!.status === "sold" ? { text: "sold", accent: true } : { text: money(p.sale!.price) },
+            ]}
+          />
+        ))}
+      </section>
+    )
+  }
+
+</Layout>

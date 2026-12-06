@@ -20,14 +20,14 @@ export interface Item {
 }
 
 export interface Sale {
-  /** Monthly recurring revenue, in USD. */
-  mrr: number;
+  /** Monthly recurring revenue, in USD, when the seller shared it. */
+  mrr?: number;
   /** Asking price, in USD. */
   price: number;
   /** "sold" keeps the row with a green "sold" instead of the price. */
   status: "live" | "sold";
-  /** Where buyers go (listing page, contact form…). Defaults to the product page. */
-  link?: string;
+  /** When the project went up for sale (Tally submission date). */
+  listed_at?: string;
   is_promoted?: boolean;
   is_featured?: boolean;
 }
@@ -92,8 +92,19 @@ export const forSaleFeatured = [
   ...forSaleLive.filter((i) => i.sale!.is_featured && !i.sale!.is_promoted),
 ];
 
-/** Where a for-sale row leads: the sale link, else the product page. */
-export const saleHref = (item: Item) => item.sale?.link ?? itemHref(item);
+/** Buyers write here; Guillaume puts them in touch with the seller (no commission). */
+export const SALES_EMAIL = "sales@mail.oksaas.co";
+export const SELL_URL = "https://tally.so/r/PR57pd";
+
+/** Dedicated page of a project for sale. */
+export const saleHref = (item: Item) => `/for-sale/${item.slug}`;
+
+/** "$1.9k MRR", or "MRR n/a" when the seller didn't share it. */
+export const mrrText = (sale: Sale) => (sale.mrr != null ? `${money(sale.mrr)} MRR` : "MRR n/a");
+
+/** mailto: for a buyer interested in a project. */
+export const contactHref = (item: Item) =>
+  `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(`Interested in buying ${item.title}`)}`;
 
 /** $980, $1.9k, $145k, $1.2M */
 export function money(n: number): string {

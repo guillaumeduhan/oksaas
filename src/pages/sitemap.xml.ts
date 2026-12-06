@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { categories, categoryHref } from "../lib/categories";
-import { SITE, itemHref, items, itemsInCategory, latest, pageCount, pageHref } from "../lib/items";
+import { SITE, forSale, itemHref, items, saleHref, itemsInCategory, latest, pageCount, pageHref } from "../lib/items";
 
 const day = (date: string) => date.slice(0, 10);
 
@@ -17,6 +17,7 @@ export const GET: APIRoute = () => {
       .filter((list) => list.length > 0)
       .map((list) => ({ loc: categoryHref(list[0].category!), lastmod: list[0].created_at, changefreq: "daily" })),
     ...items.map((item) => ({ loc: itemHref(item), lastmod: day(item.created_at), changefreq: "monthly" })),
+    ...forSale.map((item) => ({ loc: saleHref(item), lastmod: day(item.sale!.listed_at ?? item.created_at), changefreq: "weekly" })),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

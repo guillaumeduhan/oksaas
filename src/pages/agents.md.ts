@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { categories, categoryHref } from "../lib/categories";
-import { SITE, forSale, forSaleLive, itemHref, items, itemsInCategory, label, latest, money, saleHref } from "../lib/items";
+import { SALES_EMAIL, SITE, forSale, forSaleLive, itemHref, items, itemsInCategory, label, latest, money, mrrText, saleHref } from "../lib/items";
 
 // /agents.md — what oksaas.co is and how an AI agent should use it. Rebuilt with the site, so counts stay current.
 export const GET: APIRoute = () => {
@@ -26,7 +26,7 @@ export const GET: APIRoute = () => {
 - **Follow new launches**: the homepage lists the latest launches (20 per page, then \`/page/2\`, \`/page/3\`…).
 - **Submit a product** (for a maker, with their consent): fill the form at https://tally.so/r/gDbJaO — contact email, product name, short description, URL and a square logo URL. The free plan is "Listing + Backlink Dofollow". Listings are reviewed by hand before they go live. Submit each product once.
 - **Sell a SaaS** (for its owner, with their consent): fill the form at https://tally.so/r/PR57pd. Listings for sale show the monthly recurring revenue (MRR) and the asking price declared by the seller, and are reviewed by hand.
-- **Find a SaaS to buy**: the homepage's right column lists every project for sale (MRR, asking price, or "sold").
+- **Find a SaaS to buy**: the homepage's right column lists every project for sale (MRR, asking price, or "sold"); each has a page at \`/for-sale/<slug>\`. Buyers write to ${SALES_EMAIL} and get put in touch with the seller (no commission).
 
 ## URL structure
 
@@ -55,9 +55,9 @@ ${
   forSale.length
     ? forSale
         .map((i) => {
-          const href = saleHref(i).startsWith("http") ? saleHref(i) : `${SITE}${saleHref(i)}`;
+          const href = `${SITE}${saleHref(i)}`;
           const status = i.sale!.status === "sold" ? "sold" : `asking ${money(i.sale!.price)}`;
-          return `- [${i.title}](${href}) — ${label(i)} · ${money(i.sale!.mrr)} MRR · ${status}`;
+          return `- [${i.title}](${href}) — ${label(i)} · ${mrrText(i.sale!)} · ${status}`;
         })
         .join("\n")
     : "No project for sale yet. Owners can list one at https://tally.so/r/PR57pd."
