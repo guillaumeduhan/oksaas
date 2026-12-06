@@ -1,8 +1,8 @@
 // Pulls submissions of the "Sell on oksaas.co" Tally form (https://tally.so/forms/PR57pd).
 // Usage: node scripts/tally-sale-pull.mjs > /tmp/sales.json
-// Output: JSON array, oldest first: { listed_at, email, title, description, url, image_url, price, price_raw, plan, existing_id }.
+// Output: JSON array, oldest first: { listed_at, email, title, description, url, image_url, price, price_raw, mrr, mrr_raw, plan, existing_id }.
 // `existing_id` is the data.json entry with the same URL (add `sale` to it); null = new entry to create (see AGENT.md).
-// Only what the seller declared: the form has no MRR field, so `mrr` stays unset unless the seller gives it later.
+// Only what the seller declared: `mrr` comes from the MRR question (added 2026-12-06; older submissions have none → null).
 import { readFileSync } from "node:fs";
 
 const FORM_ID = "PR57pd";
@@ -24,7 +24,7 @@ const parsePrice = (s = "") => {
   return Math.round(Number(m[1]) * ({ k: 1e3, m: 1e6 }[m[2].toLowerCase()] ?? 1));
 };
 
-const Q = { email: "MvPpoE", title: "JXGv5z", description: "gYg6KM", url: "yjg5V6", image_url: "X19PZe", price: "JXG4Oo", plan: "8A247k" };
+const Q = { email: "MvPpoE", title: "JXGv5z", description: "gYg6KM", url: "yjg5V6", image_url: "X19PZe", price: "JXG4Oo", mrr: "eKlzok", plan: "8A247k" };
 const out = [];
 for (let page = 1; ; page++) {
   const res = await fetch(`https://api.tally.so/forms/${FORM_ID}/submissions?page=${page}&limit=100&filter=completed`, { headers: { Authorization: `Bearer ${KEY}` } });
@@ -38,7 +38,8 @@ for (let page = 1; ; page++) {
     out.push({
       listed_at: s.submittedAt.replace(/\.\d+Z$/, "Z"),
       email: a(Q.email), title: a(Q.title), description: a(Q.description), url, image_url: a(Q.image_url),
-      price: parsePrice(a(Q.price)), price_raw: a(Q.price), plan: a(Q.plan), existing_id: existing?.id ?? null,
+      price: parsePrice(a(Q.price)), price_raw: a(Q.price),
+      mrr: a(Q.mrr) ? parsePrice(a(Q.mrr)) : null, mrr_raw: a(Q.mrr), plan: a(Q.plan), existing_id: existing?.id ?? null,
     });
   }
   if (!hasMore) break;
