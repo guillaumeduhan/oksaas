@@ -16805,5 +16805,61 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "polgrapefun@gmail.com"
+  },
+  {
+    "id": "a8fdfaee-c1a2-4269-94f0-21ad2a00b6f5",
+    "created_at": "2026-12-07T09:01:19Z",
+    "title": "Brisk Atlas",
+    "description": "Free supplier scorecard and vendor comparison matrix in the browser, with weighted criteria, must-have rules and CSV/JSON export. No sign-up.",
+    "image_url": "https://wsrv.nl/?url=briskatlas.com/favicon.svg&output=png&w=256&h=256",
+    "url": "https://briskatlas.com/",
+    "category": "business-services",
+    "tag": "Vendor Comparison Tool",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "1119224220zl@gmail.com"
+  },
+  {
+    "id": "f7aee2a7-c8cd-4111-bb87-dcada8bfc911",
+    "created_at": "2026-12-07T10:14:15Z",
+    "title": "Cruvo",
+    "description": "Send us the brief. Get a ranked long-list back in days, not weeks. Built for in-house talent acquisition teams and search firms.",
+    "image_url": "https://submit.soycoder.com/files/images/product-icon-c8d37105-57c2-4561-8270-b283c5131ced.jpg",
+    "url": "https://www.getcruvo.com",
+    "category": "hr-recruiting",
+    "tag": "Candidate Sourcing",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "getcruvo34@gmail.com"
+  },
+  {
+    "id": "5483166b-c88d-4ff9-83ce-fec32414f293",
+    "created_at": "2026-12-07T10:42:27Z",
+    "title": "Trovefold",
+    "description": "Trovefold keeps subscriptions, warranties and contacts organized with the reminders that bring you back to them. Web, iOS and Android apps with a free plan.",
+    "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/80/7a/b1/807ab149-6d8f-9707-8b1a-551dbe248253/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "url": "https://fluenttool.com/en/trovefold",
+    "category": "productivity",
+    "tag": "Personal Records Organizer",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "yusnower@outlook.com"
+  },
+  {
+    "id": "0fbb1d87-2007-4714-9d3c-4cc02815c4e6",
+    "created_at": "2026-12-07T10:54:36Z",
+    "title": "RoofHQ",
+    "description": "Roofing estimating software for small crews: satellite takeoffs, visual proposals with e-signatures and Stripe deposits.",
+    "image_url": "https://tryroofhq.com/icon.svg",
+    "url": "https://tryroofhq.com",
+    "category": "business-services",
+    "tag": "Roofing Estimate Software",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "freddyba11@hotmail.com"
   }
 ]
