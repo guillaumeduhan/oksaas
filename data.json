@@ -15309,48 +15309,6 @@
     "email": "support@image-compare.com"
   },
   {
-    "id": "9390dab4-d1ab-4337-962e-adc18d456769",
-    "created_at": "2026-12-02T08:08:28Z",
-    "title": "Revenue Scout",
-    "description": "Revenue Scout finds public social posts from people looking for a product or service like yours. Review the original discussion and why it fits, then edit a suggested reply before posting it yourself.",
-    "image_url": "https://revenuescout.ai/brand/revenue-scout-icon-512.png",
-    "url": "https://revenuescout.ai/",
-    "category": "sales-crm",
-    "tag": "Social Lead Finder",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "josef@akii.com"
-  },
-  {
-    "id": "107fc482-e261-4194-bede-ab34185ce946",
-    "created_at": "2026-12-02T08:08:43Z",
-    "title": "Akii SEO & AI Search Optimizer",
-    "description": "Akii SEO & AI Search Optimizer is a free, MIT-licensed Claude Code plugin for technical SEO audits, internal link checks, content planning and Schema.org JSON-LD.",
-    "image_url": "https://akii.com/assets/akii-icon-lg.png",
-    "url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer",
-    "category": "marketing-seo",
-    "tag": "SEO Plugin",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "josef@akii.com"
-  },
-  {
-    "id": "221afb34-f976-4b9a-964e-450805ed79b4",
-    "created_at": "2026-12-02T08:08:55Z",
-    "title": "Marquorum",
-    "description": "Marquorum is a free creator affiliate network for recommending Agentic Services like Revenue Scout. Approved partners can share tracked links, follow referrals and payouts, and earn recurring commissions on eligible subscriptions.",
-    "image_url": "https://marquorum.com/brand/marquorum-icon.png",
-    "url": "https://marquorum.com/",
-    "category": "marketing-seo",
-    "tag": "Affiliate Network",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "josef@akii.com"
-  },
-  {
     "id": "d92b46a0-92d3-4650-b6d4-b7d162fb9a9a",
     "created_at": "2026-12-02T08:25:56Z",
     "title": "DeedArc",
