@@ -17,6 +17,18 @@ const data = JSON.parse(readFileSync(new URL("../data.json", import.meta.url), "
 const norm = (u = "") => u.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
 const byUrl = new Map(data.map((d) => [norm(d.url), d]));
 
+// Local blacklist (gitignored blacklist.local.txt): e-mails, @domains or URL prefixes of people who opted out.
+const blacklist = (() => {
+  try {
+    return readFileSync(new URL("../blacklist.local.txt", import.meta.url), "utf8")
+      .split("\n").map((l) => l.trim().toLowerCase()).filter((l) => l && !l.startsWith("#"));
+  } catch { return []; }
+})();
+const blocked = (email = "", url = "") => {
+  const e = email.trim().toLowerCase(), u = norm(url);
+  return blacklist.some((b) => (b.startsWith("@") ? e.endsWith(b) : b.includes("@") ? e === b : u === b || u.startsWith(`${b}/`) || u.startsWith(b)));
+};
+
 // "$5,000" → 5000, "12k" → 12000, "1.2M" → 1200000; null when unreadable (fix by hand).
 const parsePrice = (s = "") => {
   const m = s.replace(/[, ]/g, "").match(/(\d+(?:\.\d+)?)([kKmM]?)/);
@@ -33,6 +45,7 @@ for (let page = 1; ; page++) {
   for (const s of submissions) {
     const a = (id) => { const r = s.responses.find((r) => r.questionId === id)?.answer; return Array.isArray(r) ? r.join(", ") : (r ?? "").toString().trim(); };
     const url = a(Q.url);
+    if (blocked(a(Q.email), url)) continue;
     const existing = byUrl.get(norm(url));
     if (existing?.sale) continue; // already listed for sale
     out.push({

@@ -23,3 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 .env*.local
+
+# local blacklist (people who opted out): never published
+blacklist.local.txt

@@ -16,6 +16,18 @@ if (!KEY) throw new Error("TALLY_API_KEY missing in .env.local");
 const data = JSON.parse(readFileSync(new URL("../data.json", import.meta.url), "utf8"));
 const norm = (u = "") => u.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
 const known = new Set(data.map((d) => norm(d.url)));
+
+// Local blacklist (gitignored blacklist.local.txt): e-mails, @domains or URL prefixes of people who opted out.
+const blacklist = (() => {
+  try {
+    return readFileSync(new URL("../blacklist.local.txt", import.meta.url), "utf8")
+      .split("\n").map((l) => l.trim().toLowerCase()).filter((l) => l && !l.startsWith("#"));
+  } catch { return []; }
+})();
+const blocked = (email = "", url = "") => {
+  const e = email.trim().toLowerCase(), u = norm(url);
+  return blacklist.some((b) => (b.startsWith("@") ? e.endsWith(b) : b.includes("@") ? e === b : u === b || u.startsWith(`${b}/`) || u.startsWith(b)));
+};
 const lastDate = data.reduce((m, d) => (d.created_at > m ? d.created_at : m), "");
 const since = new Date(new Date(lastDate).getTime() - 3 * 24 * 3600e3); // margin: dedup by URL handles overlap
 
@@ -31,6 +43,7 @@ for (let page = 1; ; page++) {
     const a = (id) => { const r = s.responses.find((r) => r.questionId === id)?.answer; return Array.isArray(r) ? r.join(", ") : (r ?? "").toString().trim(); };
     const e = { created_at: s.submittedAt.replace(/\.\d+Z$/, "Z"), email: a(Q.email), title: a(Q.title), description: a(Q.description), url: a(Q.url), image_url: a(Q.image_url), plan: a(Q.plan) };
     if (!e.url || !e.title) continue;
+    if (blocked(e.email, e.url)) continue;
     const k = norm(e.url);
     if (known.has(k)) continue;
     known.add(k);
