@@ -1,17 +1,47 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Categories from "../components/Categories.astro";
-import Featured from "../components/Featured.astro";
-import ForSale from "../components/ForSale.astro";
-import Hero from "../components/Hero.astro";
-import List from "../components/List.astro";
-import { SITE, itemHref, pageCount, pageItems } from "../lib/items";
+import IndexRow from "../components/IndexRow.astro";
+import {
+  PAGE_SIZE,
+  SELL_URL,
+  SITE,
+  featured,
+  forSale,
+  forSaleLive,
+  itemHref,
+  items as all,
+  label,
+  latest,
+  money,
+  mrrText,
+  outboundHref,
+  outboundRel,
+  pageCount,
+  pageHref,
+  pageItems,
+  saleHref,
+  timeAgo,
+} from "../lib/items";
 
 const items = pageItems(1);
+const sponsored = featured.filter((f) => f.is_promoted);
+const picks = featured.filter((f) => !f.is_promoted);
+
+// Left pane: what the middle list shows. « launches » is the default, the others switch in place.
+const panes = [
+  { id: "launches", count: "" },
+  { id: "featured", count: String(picks.length) },
+  { id: "for-sale", count: String(forSale.length) },
+  { id: "sponsored", count: String(sponsored.length) },
+];
+
+// Search index for `$ grep`: every launch, newest first (title, type, page, age).
+const index = latest.concat(all.filter((i) => i.sale)).map((i) => [i.title, label(i), i.sale ? saleHref(i) : itemHref(i), i.sale ? money(i.sale.price) : timeAgo(i.created_at)]);
 ---
 
 <Layout
-  wide
+  index
   title="OkSaaS — Launch it. Grow it. Sell it."
   description="OkSaaS lists the newest SaaS launches and the SaaS projects for sale. Launch yours for free with a dofollow backlink, or list it for sale."
   jsonLd={[
@@ -28,17 +58,176 @@ const items = pageItems(1);
     },
   ]}
 >
-  <Hero center title="Launch it. Grow it. Sell it." subtitle="23,976 visitors last week.">
-    For agents: <a href="/agents.md">/agents.md</a>
-  </Hero>
-  <div class="flex flex-wrap items-start gap-14">
-    <div class="min-w-0 flex-[1_1_420px]">
-      <Featured />
+  <div class="flex flex-wrap items-start text-sm">
+    <aside class="w-full border-b border-line-2 px-5 py-6 md:w-auto md:max-w-[240px] md:flex-[1_1_200px] md:border-r md:border-b-0 md:py-8 md:pr-6 md:pl-8">
+      <p class="mb-3.5 text-xs tracking-[0.06em] text-muted">$ cd ./</p>
+      <div class="flex flex-wrap gap-0.5 md:flex-col">
+        {
+          panes.map((p, i) => (
+            <button
+              type="button"
+              data-pane={p.id}
+              aria-pressed={i === 0 ? "true" : "false"}
+              class="flex cursor-pointer justify-between gap-3 border-0 bg-transparent px-3 py-2.5 text-left whitespace-nowrap text-subtle aria-pressed:bg-panel aria-pressed:text-[#fafafa]"
+            >
+              <span><span class="inline-block w-4" data-mark>{i === 0 ? "▸" : ""}</span>{p.id}</span>
+              <span class="text-num">{p.count}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="mt-8 hidden border border-line-2 p-4 text-[13px] leading-[1.6] text-muted md:block">
+        For agents:<br /><a href="/agents.md" class="no-underline">/agents.md ↗</a>
+      </div>
+    </aside>
+
+    <section class="min-w-0 flex-[999_1_560px] px-5 py-8 md:px-10">
+      <p class="text-muted">$ cat about.txt</p>
+      <h1 class="mt-2.5 mb-7 text-[32px] leading-[1.1] font-bold tracking-[-0.02em] text-[#fafafa] sm:text-[44px]">
+        Launch it. Grow it. Sell it.<span class="cursor-blink ml-2 inline-block h-[0.85em] w-[0.5em] bg-accent align-[-0.08em]" aria-hidden="true"></span>
+      </h1>
+
+      {
+        featured.length > 0 && (
+          <>
+            <h2 class="mb-3.5 text-sm font-normal text-muted">$ ls ./featured</h2>
+            <div class="mb-11 grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-3">
+              {featured.map((f) => (
+                <a
+                  href={outboundHref(f)}
+                  target="_blank"
+                  rel={outboundRel(f)}
+                  class:list={[
+                    "block border p-[18px] no-underline",
+                    f.is_promoted ? "border-sponsored-edge bg-sponsored-card text-sponsored hover:text-sponsored" : "border-accent-edge bg-accent-card text-accent hover:text-accent",
+                  ]}
+                >
+                  <div class="truncate text-base">{f.title}</div>
+                  <div class="mt-1.5 truncate text-card-sub">{label(f)}</div>
+                  <div class="mt-[18px] text-xs">{f.is_promoted ? "sponsored" : "featured"} ↗</div>
+                </a>
+              ))}
+            </div>
+          </>
+        )
+      }
+
+      <div data-list="launches">
+        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
+          <span>#</span><h2 class="font-normal">LATEST LAUNCHES</h2><span class="text-right">{PAGE_SIZE} / page</span>
+        </div>
+        {
+          items.map((p, i) => (
+            <IndexRow n={i + 1} href={itemHref(p)} title={p.title} tag={label(p)} right={timeAgo(p.created_at)} out={{ href: outboundHref(p), rel: outboundRel(p) }} />
+          ))
+        }
+        <div class="flex justify-between pt-5 text-muted">
+          <span>page 1 / {pageCount}</span>
+          {pageCount > 1 && <a href={pageHref(2)} class="no-underline">next →</a>}
+        </div>
+      </div>
+
+      <div data-list="featured" hidden>
+        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
+          <span>#</span><h2 class="font-normal">FEATURED</h2><span></span>
+        </div>
+        {picks.map((p, i) => <IndexRow n={i + 1} href={itemHref(p)} title={p.title} tag={label(p)} right="featured" tone="featured" out={{ href: outboundHref(p), rel: outboundRel(p) }} />)}
+      </div>
+
+      <div data-list="for-sale" hidden>
+        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
+          <span>#</span><h2 class="font-normal">FOR SALE</h2><span class="text-right">asking</span>
+        </div>
+        {
+          forSale.map((p, i) => (
+            <IndexRow n={i + 1} href={saleHref(p)} title={p.title} tag={`${label(p)} · ${mrrText(p.sale!)}`} right={p.sale!.status === "sold" ? "sold" : money(p.sale!.price)} tone="featured" />
+          ))
+        }
+        {forSale.length === 0 && <p class="py-3 text-muted">No project for sale yet. <a href={SELL_URL} target="_blank" rel="noopener" class="no-underline">[ + sell ]</a></p>}
+      </div>
+
+      <div data-list="sponsored" hidden>
+        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
+          <span>#</span><h2 class="font-normal">SPONSORED</h2><span></span>
+        </div>
+        {sponsored.map((p, i) => <IndexRow n={i + 1} href={itemHref(p)} title={p.title} tag={label(p)} right="sponsored" tone="sponsored" out={{ href: outboundHref(p), rel: outboundRel(p) }} />)}
+      </div>
+
+      <div data-list="grep" hidden>
+        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
+          <span>#</span><span data-grep-head>RESULTS</span><span></span>
+        </div>
+        <div data-grep-rows></div>
+      </div>
+
       <Categories />
-      <List items={items} page={1} pageCount={pageCount} />
-    </div>
-    <div class="min-w-0 flex-[1_1_420px]">
-      <ForSale />
-    </div>
+    </section>
+
+    <aside class="w-full border-t border-line-2 px-5 py-8 md:max-w-[360px] md:flex-[1_1_300px] md:border-t-0 md:border-l md:pr-8 md:pl-6">
+      <h2 class="mb-3 text-xs font-normal tracking-[0.06em] text-muted">$ ls ./for-sale <span class="text-accent">· {forSaleLive.length} live</span></h2>
+      <div class="flex flex-col gap-3">
+        {
+          forSale.map((p) => (
+            <a href={saleHref(p)} class="block border border-accent-edge bg-accent-card p-4 text-inherit no-underline hover:text-inherit">
+              <div class="flex justify-between gap-3 text-accent">
+                <span class="truncate">{p.title}</span>
+                <span class="whitespace-nowrap">{p.sale!.status === "sold" ? "sold" : money(p.sale!.price)} ↗</span>
+              </div>
+              <div class="mt-1.5 text-[13px] text-card-sub">{label(p)}</div>
+              <div class="mt-3 text-xs text-muted">{mrrText(p.sale!)}{p.sale!.is_featured || p.sale!.is_promoted ? " · featured" : ""}</div>
+            </a>
+          ))
+        }
+        <a href={SELL_URL} target="_blank" rel="noopener" class="border border-dashed border-rule p-4 text-muted no-underline hover:text-accent">Selling your SaaS? [ + sell ]</a>
+      </div>
+      <div class="mt-8 border border-line-2 p-4 text-[13px] leading-[1.6] text-muted md:hidden">
+        For agents: <a href="/agents.md" class="no-underline">/agents.md ↗</a>
+      </div>
+    </aside>
   </div>
+
+  <script is:inline type="application/json" id="grep-index" set:html={JSON.stringify(index)} />
+  <script>
+    const lists = [...document.querySelectorAll<HTMLElement>("[data-list]")];
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-pane]")];
+    let pane = "launches";
+
+    const show = (id: string) => lists.forEach((l) => (l.hidden = l.dataset.list !== id));
+
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        pane = b.dataset.pane!;
+        buttons.forEach((x) => {
+          const on = x === b;
+          x.setAttribute("aria-pressed", String(on));
+          x.querySelector("[data-mark]")!.textContent = on ? "▸" : "";
+        });
+        if (input) input.value = "";
+        show(pane);
+      }),
+    );
+
+    // `$ grep`: filters every launch by name or type, results replace the list until the field is cleared.
+    const input = document.querySelector<HTMLInputElement>("#grep");
+    const index: [string, string, string, string][] = JSON.parse(document.querySelector("#grep-index")!.textContent || "[]");
+    const rows = document.querySelector<HTMLElement>("[data-grep-rows]")!;
+    const head = document.querySelector<HTMLElement>("[data-grep-head]")!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+    input?.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q) return show(pane);
+      const hits = index.filter(([t, tag]) => t.toLowerCase().includes(q) || tag.toLowerCase().includes(q)).slice(0, 50);
+      head.textContent = `${hits.length === 50 ? "50+" : hits.length} RESULTS FOR "${q.toUpperCase()}"`;
+      rows.innerHTML = hits.length
+        ? hits
+            .map(
+              ([t, tag, href, right], i) =>
+                `<div class="group relative grid grid-cols-[32px_minmax(0,1fr)_auto] items-baseline gap-3 border-b border-line px-2 py-[13px] hover:bg-[#111] sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4"><span class="text-num">${String(i + 1).padStart(2, "0")}</span><span class="min-w-0 truncate"><a href="${esc(href)}" class="font-display text-base font-medium text-[#f5f5f5] no-underline after:absolute after:inset-0 hover:text-accent">${esc(t)}</a><span class="text-muted"> — ${esc(tag)}</span></span><span class="text-right whitespace-nowrap text-muted">${esc(right)}</span></div>`,
+            )
+            .join("")
+        : `<p class="px-2 py-3 text-muted">grep: no match</p>`;
+      show("grep");
+    });
+  </script>
 </Layout>
