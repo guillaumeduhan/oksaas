@@ -21,10 +21,18 @@ mkdirSync(path.dirname(ROUTES), { recursive: true });
 const tmp = `${ROUTES}.${process.pid}`;
 writeFileSync(tmp, JSON.stringify({ ...readRoutes(), [HOST]: TARGET }, null, 2));
 renameSync(tmp, ROUTES);
-const portFor = (host = "") => readRoutes()[host.split(":")[0].toLowerCase()] ?? TARGET;
+// An unknown host gets a 404 listing the known ones: never another project's site under the wrong name.
+const hostOf = (host = "") => host.split(":")[0].toLowerCase();
+const portFor = (host = "") => readRoutes()[hostOf(host)];
+const unknownHost = (res, host) => {
+  const list = Object.keys(readRoutes()).sort().map((h) => `<li><a href="http://${h}/">${h}</a></li>`).join("");
+  res.writeHead(404, { "content-type": "text/html; charset=utf-8" });
+  res.end(`<!doctype html><meta charset="utf-8"><title>${hostOf(host)} inconnu</title><body style="font:16px system-ui;padding:40px"><h1>${hostOf(host)} : aucun projet</h1><p>Projets lancés sur ce Mac :</p><ul>${list}</ul></body>`);
+};
 
 const proxy = http.createServer((req, res) => {
   const port = portFor(req.headers.host);
+  if (!port) return unknownHost(res, req.headers.host);
   const up = http.request(
     { host: "127.0.0.1", port, method: req.method, path: req.url, headers: req.headers },
     (r) => {
@@ -34,13 +42,15 @@ const proxy = http.createServer((req, res) => {
   );
   up.on("error", () => {
     if (!res.headersSent) res.writeHead(502, { "content-type": "text/plain; charset=utf-8" });
-    res.end(`Le serveur Astro ne répond pas sur le port ${port}.`);
+    res.end(`Le serveur de ${hostOf(req.headers.host)} ne répond pas (port ${port}) : il démarre ou il est arrêté.`);
   });
   req.pipe(up);
 });
 
 proxy.on("upgrade", (req, socket, head) => {
-  const up = net.connect(portFor(req.headers.host), "127.0.0.1", () => {
+  const port = portFor(req.headers.host);
+  if (!port) return socket.destroy();
+  const up = net.connect(port, "127.0.0.1", () => {
     up.write(`${req.method} ${req.url} HTTP/${req.httpVersion}\r\n`);
     for (let i = 0; i < req.rawHeaders.length; i += 2) up.write(`${req.rawHeaders[i]}: ${req.rawHeaders[i + 1]}\r\n`);
     up.write("\r\n");
