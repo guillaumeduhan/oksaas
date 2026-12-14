@@ -1,0 +1,36 @@
+---
+// One row of the homepage list: number · name — type · time or price, with the ↗ leading out.
+interface Props {
+  n: number;
+  href: string;
+  title: string;
+  tag: string;
+  right: string;
+  tone?: "plain" | "featured" | "sponsored" | "sale";
+  out?: { href: string; rel: string };
+}
+
+const { n, href, title, tag, right, tone = "plain", out } = Astro.props;
+const color = { plain: "text-[#f5f5f5]", featured: "text-accent", sponsored: "text-sponsored", sale: "text-sale" }[tone];
+const rightColor = tone === "plain" ? "text-muted" : color;
+---
+
+<div
+  class="group relative grid grid-cols-[32px_minmax(0,1fr)_auto] items-baseline gap-3 border-b border-line px-2 py-[13px] hover:bg-[#111] sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4"
+  data-row
+>
+  <span class="text-num">{String(n).padStart(2, "0")}</span>
+  <span class="min-w-0 truncate">
+    <a href={href} class:list={["font-display text-base font-medium no-underline after:absolute after:inset-0 hover:text-accent", color]}>{title}</a>
+    <span class="text-muted"> — {tag}</span>
+  </span>
+  {
+    out ? (
+      <a href={out.href} target="_blank" rel={out.rel} aria-label={`Visit ${title}`} class:list={["relative z-10 text-right whitespace-nowrap no-underline hover:text-accent", rightColor]}>
+        {right} ↗
+      </a>
+    ) : (
+      <span class:list={["text-right whitespace-nowrap", rightColor]}>{right} ↗</span>
+    )
+  }
+</div>

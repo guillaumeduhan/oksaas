@@ -15,6 +15,8 @@ interface Props {
   jsonLd?: object[];
   /** Two-column homepage width. */
   wide?: boolean;
+  /** Three-pane homepage: full-width header, the page draws its own columns. */
+  index?: boolean;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   ogType = "website",
   jsonLd = [],
   wide = false,
+  index = false,
 } = Astro.props;
 const url = `${SITE}${path}`;
 const image = `${SITE}/og-image.png`; // 1200x630
@@ -96,7 +99,18 @@ const image = `${SITE}/og-image.png`; // 1200x630
   </head>
 
   <body>
-    <main
+    {
+      index && (
+        <>
+          <Header index />
+          <slot />
+          <div class="border-t border-line-2 px-5 pt-10 pb-16 md:px-8">
+            <Footer />
+          </div>
+        </>
+      )
+    }
+    {!index && (<main
       class:list={[
         "mx-auto flex flex-col",
         wide ? "max-w-[1400px] gap-12 px-8 pt-10 pb-[72px] text-xs leading-[1.55]" : "max-w-[880px] gap-14 px-6 pt-14 pb-20",
@@ -105,6 +119,6 @@ const image = `${SITE}/og-image.png`; // 1200x630
       <Header />
       <slot />
       <Footer />
-    </main>
+    </main>)}
   </body>
 </html>

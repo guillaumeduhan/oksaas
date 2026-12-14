@@ -1,14 +1,50 @@
 ---
 const SUBMIT_URL = "https://tally.so/r/gDbJaO";
 const SELL_URL = "https://tally.so/r/PR57pd";
+
+interface Props {
+  /** Homepage: full-width bar with the `$ grep` search and the visitors count. */
+  index?: boolean;
+}
+
+const { index = false } = Astro.props;
 ---
 
-<header class="flex flex-wrap items-center justify-between gap-3">
-  <a href="/" class="font-semibold text-white no-underline hover:text-white">
-    oksaas<span class="text-accent">.co</span>
-  </a>
-  <nav class="flex flex-wrap gap-5">
-    <a href={SUBMIT_URL} target="_blank" rel="noopener" class="text-accent no-underline">[ + submit ]</a>
-    <a href={SELL_URL} target="_blank" rel="noopener" class="text-accent no-underline">[ + sell ]</a>
-  </nav>
-</header>
+{
+  index ? (
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-line-2 px-5 py-[18px] text-sm md:px-8">
+      <div class="flex min-w-0 flex-wrap items-center gap-6">
+        <a href="/" class="text-[15px] font-bold text-white no-underline hover:text-white">
+          oksaas<span class="text-accent">.co</span>
+        </a>
+        <label class="flex min-w-0 flex-[1_1_280px] items-center gap-2 border border-rule px-3.5 py-2.5 text-muted sm:min-w-[280px]">
+          <span class="text-accent">$</span>
+          <span>grep</span>
+          <input
+            id="grep"
+            type="search"
+            placeholder="search launches…"
+            autocomplete="off"
+            aria-label="Search launches"
+            class="min-w-0 flex-1 border-0 bg-transparent text-soft outline-none placeholder:text-muted"
+          />
+        </label>
+      </div>
+      <nav class="flex flex-wrap items-center gap-6">
+        <span class="text-muted">23,976 visitors last week</span>
+        <a href={SUBMIT_URL} target="_blank" rel="noopener" class="no-underline">[ + submit ]</a>
+        <a href={SELL_URL} target="_blank" rel="noopener" class="no-underline">[ + sell ]</a>
+      </nav>
+    </header>
+  ) : (
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="font-semibold text-white no-underline hover:text-white">
+        oksaas<span class="text-accent">.co</span>
+      </a>
+      <nav class="flex flex-wrap gap-5">
+        <a href={SUBMIT_URL} target="_blank" rel="noopener" class="text-accent no-underline">[ + submit ]</a>
+        <a href={SELL_URL} target="_blank" rel="noopener" class="text-accent no-underline">[ + sell ]</a>
+      </nav>
+    </header>
+  )
+}
