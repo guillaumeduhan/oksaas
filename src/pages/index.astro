@@ -8,6 +8,7 @@ import {
   SITE,
   featured,
   forSale,
+  forSaleFeatured,
   forSaleLive,
   itemHref,
   items as all,
@@ -25,6 +26,8 @@ import {
 } from "../lib/items";
 
 const items = pageItems(1);
+// Hero card: the paid (sponsored, then featured) sale first, else the newest live one.
+const top = forSaleFeatured[0] ?? forSaleLive[0];
 const sponsored = featured.filter((f) => f.is_promoted);
 const picks = featured.filter((f) => !f.is_promoted);
 
@@ -58,61 +61,105 @@ const index = latest.concat(all.filter((i) => i.sale)).map((i) => [i.title, labe
     },
   ]}
 >
-  <div class="flex flex-wrap items-start text-sm">
-    <aside class="w-full border-b border-line-2 px-5 py-6 md:w-auto md:max-w-[240px] md:flex-[1_1_200px] md:border-r md:border-b-0 md:py-8 md:pr-6 md:pl-8">
-      <p class="mb-3.5 text-xs tracking-[0.06em] text-muted">$ cd ./</p>
-      <div class="flex flex-wrap gap-0.5 md:flex-col">
+  <div class="mx-auto max-w-[1280px] px-5 pt-10 pb-20 text-sm md:px-10 md:pt-12">
+    <section class="mb-10 flex flex-wrap items-end justify-between gap-10">
+      <div class="min-w-0 flex-[999_1_520px]">
+        <p class="text-muted">$ cat about.txt</p>
+        <h1 class="mt-2.5 mb-7 text-[32px] leading-[1.05] font-bold tracking-[-0.02em] whitespace-nowrap text-[#fafafa] sm:text-[48px] lg:text-[64px]"><span class="sr-only">Launch it. Grow it. Sell it.</span><span aria-hidden="true" data-type-line="Launch it."><span data-typed>Launch it.</span><span data-cursor hidden class="ml-1.5 inline-block h-[0.85em] w-[0.5em] bg-accent align-[-0.08em]"></span><span data-rest class="text-transparent"></span></span><br /><span aria-hidden="true" data-type-line="Grow it. Sell it."><span data-typed>Grow it. Sell it.</span><span data-cursor class="cursor-blink ml-1.5 inline-block h-[0.85em] w-[0.5em] bg-accent align-[-0.08em]"></span><span data-rest class="text-transparent"></span></span></h1>
+        <div class="-mt-2 flex flex-wrap gap-6 text-muted">
+          <span><span class="text-[#fafafa]">23,976</span> visitors last week</span>
+          <span>For agents: <a href="/agents.md" class="no-underline">/agents.md ↗</a></span>
+        </div>
+      </div>
+      <div class="min-w-0 flex-[1_1_340px]">
+        <h2 class="mb-3 text-xs font-normal tracking-[0.06em] text-muted">$ ls ./for-sale <span class="text-accent">· {forSaleLive.length} live</span></h2>
         {
-          panes.map((p, i) => (
-            <button
-              type="button"
-              data-pane={p.id}
-              aria-pressed={i === 0 ? "true" : "false"}
-              class="flex cursor-pointer justify-between gap-3 border-0 bg-transparent px-3 py-2.5 text-left whitespace-nowrap text-subtle aria-pressed:bg-panel aria-pressed:text-[#fafafa]"
-            >
-              <span><span class="inline-block w-4" data-mark>{i === 0 ? "▸" : ""}</span>{p.id}</span>
-              <span class="text-num">{p.count}</span>
-            </button>
-          ))
+          top ? (
+            <a href={saleHref(top)} class="block border border-accent-edge bg-accent-card p-6 text-inherit no-underline hover:text-inherit">
+              <div class="flex items-baseline justify-between gap-4 text-accent">
+                <span class="truncate text-xl">{top.title}</span>
+                <span class="text-[28px] whitespace-nowrap">{money(top.sale!.price)} ↗</span>
+              </div>
+              <div class="mt-1.5 text-[13px] text-card-sub">{label(top)}</div>
+              <div class="mt-3 text-xs text-muted">{mrrText(top.sale!)}{top.sale!.is_featured || top.sale!.is_promoted ? " · featured" : ""}</div>
+            </a>
+          ) : (
+            <a href={SELL_URL} target="_blank" rel="noopener" class="block border border-dashed border-rule p-6 text-muted no-underline hover:text-accent">Selling your SaaS? [ + sell ]</a>
+          )
         }
       </div>
-      <div class="mt-8 hidden border border-line-2 p-4 text-[13px] leading-[1.6] text-muted md:block">
-        For agents:<br /><a href="/agents.md" class="no-underline">/agents.md ↗</a>
-      </div>
-    </aside>
+    </section>
 
-    <section class="min-w-0 flex-[999_1_560px] px-5 py-8 md:px-10">
-      <p class="text-muted">$ cat about.txt</p>
-      <h1 class="mt-2.5 mb-7 text-[32px] leading-[1.1] font-bold tracking-[-0.02em] text-[#fafafa] sm:text-[44px]">
-        Launch it. Grow it. Sell it.<span class="cursor-blink ml-2 inline-block h-[0.85em] w-[0.5em] bg-accent align-[-0.08em]" aria-hidden="true"></span>
-      </h1>
+    {
+      featured.length > 0 && (
+        <>
+          <h2 class="mb-3.5 text-sm font-normal text-muted">$ ls ./featured</h2>
+          <div class="mb-12 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
+            {featured.map((f) => (
+              <a
+                href={outboundHref(f)}
+                target="_blank"
+                rel={outboundRel(f)}
+                class:list={[
+                  "block border p-[18px] no-underline",
+                  f.is_promoted ? "border-sponsored-edge bg-sponsored-card text-sponsored hover:text-sponsored" : "border-accent-edge bg-accent-card text-accent hover:text-accent",
+                ]}
+              >
+                <div class="truncate text-base">{f.title}</div>
+                <div class="mt-1.5 truncate text-card-sub">{label(f)}</div>
+                <div class="mt-[18px] text-xs">{f.is_promoted ? "sponsored" : "featured"} ↗</div>
+              </a>
+            ))}
+          </div>
+        </>
+      )
+    }
 
-      {
-        featured.length > 0 && (
-          <>
-            <h2 class="mb-3.5 text-sm font-normal text-muted">$ ls ./featured</h2>
-            <div class="mb-11 grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-3">
-              {featured.map((f) => (
-                <a
-                  href={outboundHref(f)}
-                  target="_blank"
-                  rel={outboundRel(f)}
-                  class:list={[
-                    "block border p-[18px] no-underline",
-                    f.is_promoted ? "border-sponsored-edge bg-sponsored-card text-sponsored hover:text-sponsored" : "border-accent-edge bg-accent-card text-accent hover:text-accent",
-                  ]}
-                >
-                  <div class="truncate text-base">{f.title}</div>
-                  <div class="mt-1.5 truncate text-card-sub">{label(f)}</div>
-                  <div class="mt-[18px] text-xs">{f.is_promoted ? "sponsored" : "featured"} ↗</div>
-                </a>
-              ))}
-            </div>
-          </>
-        )
-      }
+    <div class="flex flex-wrap items-start gap-10">
+      <aside class="w-full md:w-auto md:max-w-[220px] md:flex-[1_1_200px]">
+        <p class="mb-3.5 text-xs tracking-[0.06em] text-muted">$ cd ./</p>
+        <div class="flex flex-wrap gap-0.5 md:flex-col">
+          {
+            panes.map((p, i) => (
+              <button
+                type="button"
+                data-pane={p.id}
+                aria-pressed={i === 0 ? "true" : "false"}
+                class="flex cursor-pointer justify-between gap-3 border-0 bg-transparent px-3 py-2.5 text-left whitespace-nowrap text-subtle aria-pressed:bg-panel aria-pressed:text-[#fafafa]"
+              >
+                <span><span class="inline-block w-4" data-mark>{i === 0 ? "▸" : ""}</span>{p.id}</span>
+                <span class="text-num">{p.count}</span>
+              </button>
+            ))
+          }
+        </div>
+      </aside>
 
+      <section class="min-w-0 flex-[999_1_560px]">
       <div data-list="launches">
+        {
+          forSale.length > 0 && (
+            <div class="mb-12">
+              <div class="grid grid-cols-[32px_minmax(0,1fr)_auto_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px_96px] sm:gap-4">
+                <span>#</span><h2 class="font-normal">FOR SALE · <span class="text-accent">{Math.min(5, forSale.length)} latest</span></h2><span class="text-right">MRR</span><span class="text-right">asking</span>
+              </div>
+              {forSale.slice(0, 5).map((p, i) => (
+                <div class="group relative grid grid-cols-[32px_minmax(0,1fr)_auto_auto] items-baseline gap-3 border-b border-line px-2 py-[13px] hover:bg-[#111] sm:grid-cols-[48px_minmax(0,1fr)_96px_96px] sm:gap-4">
+                  <span class="text-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="min-w-0 truncate">
+                    <a href={saleHref(p)} class="font-display text-base font-medium text-accent no-underline after:absolute after:inset-0">{p.title}</a>
+                    <span class="text-muted"> — {label(p)}</span>
+                  </span>
+                  <span class="text-right whitespace-nowrap text-muted">{p.sale!.mrr != null ? money(p.sale!.mrr) : "n/a"}</span>
+                  <span class="text-right whitespace-nowrap text-accent">{p.sale!.status === "sold" ? "sold" : money(p.sale!.price)} ↗</span>
+                </div>
+              ))}
+              <div class="pt-4">
+                <button type="button" data-goto="for-sale" class="cursor-pointer border-0 bg-transparent p-0 text-accent hover:opacity-80">View more to sell →</button>
+              </div>
+            </div>
+          )
+        }
         <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
           <span>#</span><h2 class="font-normal">LATEST LAUNCHES</h2><span class="text-right">{PAGE_SIZE} / page</span>
         </div>
@@ -161,29 +208,8 @@ const index = latest.concat(all.filter((i) => i.sale)).map((i) => [i.title, labe
       </div>
 
       <Categories />
-    </section>
-
-    <aside class="w-full border-t border-line-2 px-5 py-8 md:max-w-[360px] md:flex-[1_1_300px] md:border-t-0 md:border-l md:pr-8 md:pl-6">
-      <h2 class="mb-3 text-xs font-normal tracking-[0.06em] text-muted">$ ls ./for-sale <span class="text-accent">· {forSaleLive.length} live</span></h2>
-      <div class="flex flex-col gap-3">
-        {
-          forSale.map((p) => (
-            <a href={saleHref(p)} class="block border border-accent-edge bg-accent-card p-4 text-inherit no-underline hover:text-inherit">
-              <div class="flex justify-between gap-3 text-accent">
-                <span class="truncate">{p.title}</span>
-                <span class="whitespace-nowrap">{p.sale!.status === "sold" ? "sold" : money(p.sale!.price)} ↗</span>
-              </div>
-              <div class="mt-1.5 text-[13px] text-card-sub">{label(p)}</div>
-              <div class="mt-3 text-xs text-muted">{mrrText(p.sale!)}{p.sale!.is_featured || p.sale!.is_promoted ? " · featured" : ""}</div>
-            </a>
-          ))
-        }
-        <a href={SELL_URL} target="_blank" rel="noopener" class="border border-dashed border-rule p-4 text-muted no-underline hover:text-accent">Selling your SaaS? [ + sell ]</a>
-      </div>
-      <div class="mt-8 border border-line-2 p-4 text-[13px] leading-[1.6] text-muted md:hidden">
-        For agents: <a href="/agents.md" class="no-underline">/agents.md ↗</a>
-      </div>
-    </aside>
+      </section>
+    </div>
   </div>
 
   <script is:inline type="application/json" id="grep-index" set:html={JSON.stringify(index)} />
@@ -206,6 +232,42 @@ const index = latest.concat(all.filter((i) => i.sale)).map((i) => [i.title, labe
         show(pane);
       }),
     );
+
+    // « View more to sell → » opens the for-sale pane.
+    document.querySelector("[data-goto]")?.addEventListener("click", () => {
+      document.querySelector<HTMLButtonElement>('[data-pane="for-sale"]')?.click();
+    });
+
+    // Hero: types « Launch it. / Grow it. Sell it. » once; the text is already there without JS or with Reduce Motion.
+    const lines = [...document.querySelectorAll<HTMLElement>("[data-type-line]")].map((el) => ({
+      full: el.dataset.typeLine!,
+      typed: el.querySelector<HTMLElement>("[data-typed]")!,
+      rest: el.querySelector<HTMLElement>("[data-rest]")!,
+      cursor: el.querySelector<HTMLElement>("[data-cursor]")!,
+    }));
+    if (lines.length === 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const total = lines[0].full.length + lines[1].full.length;
+      const draw = (n: number) => {
+        let left = n;
+        lines.forEach((l, i) => {
+          const k = Math.max(0, Math.min(left, l.full.length));
+          left -= l.full.length;
+          l.typed.textContent = l.full.slice(0, k);
+          l.rest.textContent = l.full.slice(k);
+          const here = i === 0 ? n < l.full.length : n >= lines[0].full.length;
+          l.cursor.hidden = !here;
+          l.cursor.classList.toggle("cursor-blink", n >= total);
+        });
+      };
+      let n = 0;
+      draw(0);
+      setTimeout(() => {
+        const t = setInterval(() => {
+          draw(++n);
+          if (n >= total) clearInterval(t);
+        }, 75);
+      }, 400);
+    }
 
     // `$ grep`: filters every launch by name or type, results replace the list until the field is cleared.
     const input = document.querySelector<HTMLInputElement>("#grep");
