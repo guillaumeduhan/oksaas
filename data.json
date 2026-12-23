@@ -278,7 +278,13 @@
     "is_promoted": false,
     "is_featured": false,
     "likes_count": 0,
-    "email": "shreyvijayvargiya26@gmail.com"
+    "email": "shreyvijayvargiya26@gmail.com",
+    "sale": {
+      "price": 2000,
+      "status": "live",
+      "mrr": 100,
+      "listed_at": "2026-12-21T17:06:02Z"
+    }
   },
   {
     "id": "bfc21b9d-2986-4f92-aea1-d68205764f77",
@@ -2098,7 +2104,13 @@
     "is_promoted": false,
     "is_featured": false,
     "likes_count": 0,
-    "email": "marketing@arythmatic.cloud"
+    "email": "marketing@arythmatic.cloud",
+    "sale": {
+      "price": 100000,
+      "status": "live",
+      "mrr": 300,
+      "listed_at": "2026-12-21T19:48:20Z"
+    }
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
@@ -25919,45 +25931,5 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "press@creditrefresh.ai"
-  },
-  {
-    "id": "a9eaa2ce-3aa2-42dd-a7d1-10f60eaca2db",
-    "created_at": "2026-12-21T17:06:02Z",
-    "title": "gettemplate",
-    "description": "React and Next.js website templates.",
-    "image_url": "https://www.gettemplate.app/logo.png",
-    "url": "https://gettemplate.app",
-    "category": "developer-tools",
-    "tag": "Website Templates",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "shreyvijayvargiya26@gmail.com",
-    "sale": {
-      "price": 2000,
-      "status": "live",
-      "mrr": 100,
-      "listed_at": "2026-12-21T17:06:02Z"
-    }
-  },
-  {
-    "id": "350803a0-b19c-4493-a7bc-2183a20e5200",
-    "created_at": "2026-12-21T19:48:20Z",
-    "title": "Arythmatic Cloud",
-    "description": "Business apps for teams that teach, sell and work together: channels, tasks and calls in one place, plus CRM, Meetings, Notes and an LMS when you need them, all on one account.",
-    "image_url": "https://lms.arythmatic.cloud/",
-    "url": "https://lms.arythmatic.cloud/",
-    "category": "productivity",
-    "tag": "Team Workspace",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "marketing@arythmatic.cloud",
-    "sale": {
-      "price": 100000,
-      "status": "live",
-      "mrr": 300,
-      "listed_at": "2026-12-21T19:48:20Z"
-    }
   }
 ]
