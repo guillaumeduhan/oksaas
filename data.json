@@ -31055,5 +31055,61 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "hellomilobeaver@gmail.com"
+  },
+  {
+    "id": "4fe7e6f3-0ad6-46aa-bf23-d599ae69309e",
+    "created_at": "2026-12-25T18:59:10Z",
+    "title": "AI Tool Grove",
+    "description": "Browse AI tools for writing, research, coding, design and repetitive work.",
+    "image_url": "https://aitoolgrove.com/assets/icons/icon-192x192.png",
+    "url": "https://aitoolgrove.com",
+    "category": "directories",
+    "tag": "AI Tools Directory",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "submitmatic@gmail.com"
+  },
+  {
+    "id": "1cc71876-8c61-4781-a7ae-b4c34c316940",
+    "created_at": "2026-12-25T19:08:02Z",
+    "title": "LearnCoachAssist",
+    "description": "A free study tool: flashcards with SM-2 spaced repetition, 695 decks ready to use without an account, Anki .apkg export, quiz and listen modes. Made in Croatia.",
+    "image_url": "https://learncoachassist.com/apple-touch-icon.png",
+    "url": "https://learncoachassist.com/",
+    "category": "education",
+    "tag": "Flashcard App",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "admin@learncoachassist.com"
+  },
+  {
+    "id": "7fe14a57-5323-480b-a406-02624dcc5dac",
+    "created_at": "2026-12-25T19:18:25Z",
+    "title": "Foyoo",
+    "description": "Turns household chores into a decorating adventure, solo or with your family: plan recurring tasks, share completion notes, earn gems and follow a household leaderboard. Android app in beta, free core with optional Premium.",
+    "image_url": "https://foyoo-c9a5f.web.app/assets/foyoo.png",
+    "url": "https://foyoo-c9a5f.web.app/beta.html",
+    "category": "productivity",
+    "tag": "Chore Planner",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "sacha6623@gmail.com"
+  },
+  {
+    "id": "b4165a3c-8f97-4cd8-9690-16b0299a63fc",
+    "created_at": "2026-12-25T19:22:54Z",
+    "title": "DeedArc Bridging Loan Calculator",
+    "description": "Compare UK bridging loan costs over your planned term. Model the net advance, monthly interest and exit costs so property investors can assess short-term finance against real deal figures.",
+    "image_url": "https://deedarc.com/brand/deedarc-crown-arch-icon.svg",
+    "url": "https://deedarc.com/tools/bridging-loan-calculator/",
+    "category": "finance",
+    "tag": "Bridging Loan Calculator",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "deedarc.com@gmail.com"
   }
 ]
