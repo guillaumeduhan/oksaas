@@ -31643,5 +31643,47 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "prakash@flowli.studio"
+  },
+  {
+    "id": "176157e1-f80f-4790-9d5e-8a1ae0b217dc",
+    "created_at": "2026-12-25T22:39:32Z",
+    "title": "GrantCue",
+    "description": "Find federal, state and foundation grants, see why each one fits, write the application and keep every deadline in one place. Free for one person.",
+    "image_url": "https://www.grantcue.com/android-chrome-512x512.png",
+    "url": "https://www.grantcue.com",
+    "category": "finance",
+    "tag": "Grant Finder",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@grantcue.com"
+  },
+  {
+    "id": "e5fc11d3-276f-46bb-920b-8cc987ab51b5",
+    "created_at": "2026-12-25T23:09:35Z",
+    "title": "RowKite",
+    "description": "Compare Excel spreadsheets from order exports and stock counts by order ID, SKU, or several columns together. Review new records, missing rows, and changes to fields such as price or quantity. Download an Excel report with source row references. The free tool processes files locally in the browser.",
+    "image_url": "https://www.rowkite.com/apple-touch-icon.png",
+    "url": "https://www.rowkite.com/en/compare/",
+    "category": "productivity",
+    "tag": "Spreadsheet Comparison",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@rowkite.com"
+  },
+  {
+    "id": "4de44756-e69d-4d21-8cea-b90ef2561f23",
+    "created_at": "2026-12-25T23:18:52Z",
+    "title": "Acid Tools",
+    "description": "Directory of AI tools for content generation, image creation, workflow automation, code assistance, data analysis and marketing optimization.",
+    "image_url": "https://acidtools.com/assets/icons/icon-192x192.png",
+    "url": "https://acidtools.com",
+    "category": "directories",
+    "tag": "AI Tools Directory",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "submitmatic@gmail.com"
   }
 ]
