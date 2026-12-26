@@ -34135,5 +34135,47 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "submitmatic@gmail.com"
+  },
+  {
+    "id": "4a60289c-9890-4875-87d6-fa5ec9ed04e2",
+    "created_at": "2026-12-26T16:26:06Z",
+    "title": "Denoisa",
+    "description": "Denoisa reduces background noise in audio and video recordings for podcasters, interviewers and video creators. Standard mode processes files on your device without uploading them. You can preview 30 seconds before signing up.",
+    "image_url": "https://denoisa.com/logo-512.png",
+    "url": "https://denoisa.com/",
+    "category": "ai-image-video",
+    "tag": "Background Noise Remover",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@denoisa.com"
+  },
+  {
+    "id": "d23ccc57-426a-4429-92f9-c21afe87dcc9",
+    "created_at": "2026-12-26T16:30:22Z",
+    "title": "SoundMIDI",
+    "description": "Convert recordings to MIDI and MusicXML locally in your browser. Optional cloud tools read sheet music and transcribe piano or full songs.",
+    "image_url": "https://soundmidi.com/favicon.svg",
+    "url": "https://soundmidi.com/",
+    "category": "ai-image-video",
+    "tag": "Audio to MIDI Converter",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@soundmidi.com"
+  },
+  {
+    "id": "a71f4946-9104-465e-ac17-bfa9de024865",
+    "created_at": "2026-12-26T16:56:00Z",
+    "title": "HSEO",
+    "description": "Korean website audit and marketing diagnostics: enter one URL for a free report on SEO basics, AI search readiness, ad and conversion pixels and competitor comparison. Free daily audits; paid plans from 20,000 KRW/month.",
+    "image_url": "https://hseo.pe.kr/icon-512.png",
+    "url": "https://hseo.pe.kr",
+    "category": "marketing-seo",
+    "tag": "Website Audit Tool",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "hseo.pe.kr@gmail.com"
   }
 ]
