@@ -32315,5 +32315,47 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "support@speechnotes.org"
+  },
+  {
+    "id": "e43986f1-c413-4e53-aaa8-f3e7cfbadaf1",
+    "created_at": "2026-12-26T03:59:33Z",
+    "title": "Many Doors",
+    "description": "We submit your software to the directories, review sites and launch platforms that fit it. Describe your product once, see your matching sites before you pay, and follow every submission on one page. A person checks and sends each one.",
+    "image_url": "https://manydoors.boverse.io/logo.svg",
+    "url": "https://manydoors.boverse.io",
+    "category": "marketing-seo",
+    "tag": "Directory Submission",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "listings@boverse.io"
+  },
+  {
+    "id": "6c15c197-977e-4342-ba14-46e53dabe4d5",
+    "created_at": "2026-12-26T04:12:53Z",
+    "title": "AI Zombie Film",
+    "description": "Turn two real photos into a 25-second cinematic AI zombie love story short film with sound in 9:16 vertical or 16:9 horizontal.",
+    "image_url": "https://aizombiefilm.com/favicon.ico",
+    "url": "https://aizombiefilm.com/",
+    "category": "ai-image-video",
+    "tag": "AI Video Generator",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@aizombiefilm.com"
+  },
+  {
+    "id": "c0cf26ca-b895-4e54-9a96-99f9fe5c33a7",
+    "created_at": "2026-12-26T04:30:32Z",
+    "title": "Alarmet",
+    "description": "Staff drill and communication app for schools in Poland. Teachers open a drill on their phones and see the school's instructions beside the incident chat, and the office can review the exercise afterwards. School licence required.",
+    "image_url": "https://www.alarmet.pl/apple-touch-icon.png",
+    "url": "https://www.alarmet.pl/",
+    "category": "education",
+    "tag": "School Safety App",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "kontakt@alarmet.pl"
   }
 ]
