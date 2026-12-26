@@ -34653,5 +34653,61 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "info@linklay.io"
+  },
+  {
+    "id": "32500cb2-28da-42a5-bdbd-dc6441ff0be9",
+    "created_at": "2026-12-26T19:34:00Z",
+    "title": "SaaS Landmark",
+    "description": "Discovery resource for software that supports the major stages of a business, from planning and launching to improving and growing.",
+    "image_url": "https://saaslandmark.com/assets/icons/icon-192x192.png",
+    "url": "https://saaslandmark.com",
+    "category": "directories",
+    "tag": "SaaS Directory",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "submitmatic@gmail.com"
+  },
+  {
+    "id": "2397d9d1-cb89-48d2-b100-8dce23b32f53",
+    "created_at": "2026-12-26T20:05:28Z",
+    "title": "Examen Civique Prep",
+    "description": "Independent, unofficial practice tool for the French civic exam (CSP, CR and naturalisation), with free 40-question mock tests, situational exercises and explanations in simple French, English and Arabic. No sign-up.",
+    "image_url": "https://examenciviqueprep.com/icon.svg",
+    "url": "https://examenciviqueprep.com/",
+    "category": "education",
+    "tag": "Civic Exam Practice",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "hello@examenciviqueprep.com"
+  },
+  {
+    "id": "f46341fb-71cd-4ec4-9252-86bc41cb68db",
+    "created_at": "2026-12-26T20:10:43Z",
+    "title": "sift.mx",
+    "description": "Privacy-first email handles: people you trust write free, while strangers pay a small cover charge first, so cold spam has a cost. For indie founders and makers.",
+    "image_url": "https://sift.mx/opengraph-image",
+    "url": "https://sift.mx",
+    "category": "security-privacy",
+    "tag": "Paid Email Inbox",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "hello@sift.mx"
+  },
+  {
+    "id": "7ef7c9b1-1f4b-45bb-9f0f-641953308a3e",
+    "created_at": "2026-12-26T20:21:28Z",
+    "title": "LisumenQ",
+    "description": "Agentic AI sales assistant for businesses without a full sales team: answers questions from approved knowledge, qualifies enquiries, and supports quotes, callbacks and follow-ups from one shareable chat link.",
+    "image_url": "https://lisumenq.sulisumen.com.ng/apple-touch-icon.png",
+    "url": "https://lisumenq.sulisumen.com.ng/",
+    "category": "sales-crm",
+    "tag": "AI Sales Assistant",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "sulisumenpeter.tech@gmail.com"
   }
 ]
