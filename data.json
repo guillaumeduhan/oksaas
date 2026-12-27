@@ -35745,5 +35745,33 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "listings@checkory.com"
+  },
+  {
+    "id": "ac02b18d-8558-4ec7-94af-ba24154d4c78",
+    "created_at": "2026-12-27T04:40:57Z",
+    "title": "Shaped Brief",
+    "description": "Shaped Brief helps freelancers prepare for client calls. Paste the client’s website copy and your notes to get three suggested questions, then choose a follow-up date.",
+    "image_url": "https://shapedsi.ca/apps/brief/icon-512.png",
+    "url": "https://shapedsi.ca/apps/discover/brief/",
+    "category": "productivity",
+    "tag": "Meeting Planner",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "shapedsi.ca@gmail.com"
+  },
+  {
+    "id": "7deb6430-5de9-46c7-a96f-2e694b9ea24c",
+    "created_at": "2026-12-27T05:03:33Z",
+    "title": "Super AI Boom",
+    "description": "Super AI Boom is a directory of AI tools for creative work, research, automation, and productivity. Discover language models, image and video generators, research assistants, coding tools, and automation platforms.",
+    "image_url": "https://superaiboom.com/assets/icons/icon-192x192.png",
+    "url": "https://superaiboom.com",
+    "category": "directories",
+    "tag": "AI Tools Directory",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "submitmatic@gmail.com"
   }
 ]
