@@ -36753,5 +36753,47 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "submitmatic@gmail.com"
+  },
+  {
+    "id": "d2530482-bed7-44b7-b426-e4db5ecb323b",
+    "created_at": "2026-12-27T11:35:17Z",
+    "title": "Drento",
+    "description": "Drento turns a description of an app or website into an editable set of screens. Review the screen plan, adjust the design for desktop or mobile, then export PNG images or HTML and CSS. The first design is free. Additional designs use paid credits.",
+    "image_url": "https://drento.app/icon.png",
+    "url": "https://drento.app",
+    "category": "design",
+    "tag": "AI UI Design Tool",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "contact@drento.app"
+  },
+  {
+    "id": "dbff94a9-cb62-44da-b5c1-f2c20053b606",
+    "created_at": "2026-12-27T11:53:15Z",
+    "title": "Unlyo",
+    "description": "Link-in-bio builder with links, service cards, embeds and FAQs, no ads or tracking cookies, and a full HTML export of your page. Free plan; Pro from $4 a month adds custom domains and payment links.",
+    "image_url": "https://unlyo.com/favicon.ico",
+    "url": "https://unlyo.com/",
+    "category": "social-media",
+    "tag": "Link in Bio Tool",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "contact@unlyo.com"
+  },
+  {
+    "id": "b2c72074-5d2d-49c6-8290-91e4b57af5d0",
+    "created_at": "2026-12-27T12:16:18Z",
+    "title": "Best Tool Vault",
+    "description": "Curated directory of productivity, sales, design, marketing and operations software, focused on quality over quantity.",
+    "image_url": "https://besttoolvault.com/assets/icons/icon-192x192.png",
+    "url": "https://besttoolvault.com",
+    "category": "directories",
+    "tag": "Software Directory",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "submitmatic@gmail.com"
   }
 ]
