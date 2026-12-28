@@ -1,0 +1,21 @@
+---
+// One SaaS for sale in a list: number, name — type, MRR, asking price.
+import { label, money, mrrText, saleHref, type Item } from "../lib/items";
+
+interface Props {
+  item: Item;
+  n: number;
+}
+
+const { item, n } = Astro.props;
+const sale = item.sale!;
+---
+
+<li class="border-b border-line">
+  <a href={saleHref(item)} class="flex items-baseline gap-4 px-2 py-3.5 text-inherit hover:bg-row-hover hover:text-inherit">
+    <span class="flex-none text-muted">{String(n).padStart(2, "0")}</span>
+    <span class="min-w-0 flex-1 truncate"><span class="font-display text-base font-medium text-[#fafafa]">{item.title}</span><span class="text-muted"> — {label(item)}</span></span>
+    <span class="hidden flex-none text-muted md:inline">{mrrText(sale)}</span>
+    <span class:list={["min-w-16 flex-none text-right", sale.status === "sold" ? "text-accent" : "text-sale"]}>{sale.status === "sold" ? "sold" : `${money(sale.price)} ↗`}</span>
+  </a>
+</li>

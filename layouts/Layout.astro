@@ -13,10 +13,10 @@ interface Props {
   ogType?: "website" | "article";
   /** Extra JSON-LD objects for this page. */
   jsonLd?: object[];
-  /** Two-column homepage width. */
-  wide?: boolean;
-  /** Three-pane homepage: full-width header, the page draws its own columns. */
-  index?: boolean;
+  /** Homepage: it says « For agents » itself and draws its own sections. */
+  home?: boolean;
+  /** Kept out of search engines (search results). */
+  noindex?: boolean;
 }
 
 const {
@@ -25,8 +25,8 @@ const {
   path = "/",
   ogType = "website",
   jsonLd = [],
-  wide = false,
-  index = false,
+  home = false,
+  noindex = false,
 } = Astro.props;
 const url = `${SITE}${path}`;
 const image = `${SITE}/og-image.png`; // 1200x630
@@ -44,8 +44,8 @@ const image = `${SITE}/og-image.png`; // 1200x630
     <meta name="description" content={description} />
 
     <!-- Robots -->
-    <meta name="robots" content="index, follow" />
-    <meta name="googlebot" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+    <meta name="googlebot" content={noindex ? "noindex, follow" : "index, follow"} />
 
     <!-- Canonical -->
     <link rel="canonical" href={url} />
@@ -98,27 +98,37 @@ const image = `${SITE}/og-image.png`; // 1200x630
     <Analytics />
   </head>
 
-  <body>
-    {
-      index && (
-        <>
-          <Header index />
-          <slot />
-          <div class="border-t border-line-2 px-5 pt-10 pb-16 md:px-8">
-            <Footer />
-          </div>
-        </>
-      )
-    }
-    {!index && (<main
-      class:list={[
-        "mx-auto flex flex-col",
-        wide ? "max-w-[1400px] gap-12 px-8 pt-10 pb-[72px] text-xs leading-[1.55]" : "max-w-[880px] gap-14 px-6 pt-14 pb-20",
-      ]}
-    >
-      <Header />
-      <slot />
-      <Footer />
-    </main>)}
+  <body class="text-sm leading-normal">
+    <Header agentsLink={!home} />
+    {home ? <main><slot /></main> : <main class="mx-auto flex max-w-[1200px] flex-col px-5 pt-8 pb-16 md:px-10"><slot /></main>}
+    <Footer />
+    <script>
+      // The pages are static: « 2h ago » and « Today » are worked out again when the page is read.
+      const ago = (iso: string) => {
+        const m = Math.floor((Date.now() - Date.parse(iso)) / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+        if (d >= 365) return `${Math.floor(d / 365)}y ago`;
+        if (d >= 30) return `${Math.floor(d / 30)}mo ago`;
+        if (d >= 7) return `${Math.floor(d / 7)}w ago`;
+        return d >= 1 ? `${d}d ago` : h >= 1 ? `${h}h ago` : m >= 1 ? `${m}m ago` : "just now";
+      };
+      document.querySelectorAll<HTMLTimeElement>("time[data-ago]").forEach((t) => (t.textContent = ago(t.dateTime)));
+      const day = (back: number) => new Date(Date.now() - back * 864e5).toISOString().slice(0, 10);
+      document.querySelectorAll<HTMLElement>("[data-day]").forEach((el) => {
+        const name = el.dataset.day === day(0) ? "Today" : el.dataset.day === day(1) ? "Yesterday" : "";
+        if (name) el.textContent = `${name} · ${el.textContent}`;
+      });
+
+      // « copy » buttons: data-copy holds the text, or the id of the block to copy after « # ».
+      document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+        btn.hidden = false;
+        btn.addEventListener("click", async () => {
+          const src = btn.dataset.copy!;
+          const text = src.startsWith("#") ? document.querySelector(src)!.textContent! : src;
+          const label = btn.dataset.label ?? (btn.dataset.label = btn.textContent!);
+          btn.textContent = await navigator.clipboard.writeText(text).then(() => "[ copied ✓ ]", () => "[ copy failed ]");
+          setTimeout(() => (btn.textContent = label), 1600);
+        });
+      });
+    </script>
   </body>
 </html>

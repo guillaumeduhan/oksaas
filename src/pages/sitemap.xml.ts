@@ -10,6 +10,8 @@ export const GET: APIRoute = () => {
   // daily changefreq. Individual product pages rarely change after publication.
   const newest = latest[0] ? latest[0].created_at : new Date().toISOString();
   const urls = [
+    { loc: "/", lastmod: newest, changefreq: "daily" },
+    { loc: "/for-sale", lastmod: newest, changefreq: "weekly" },
     ...Array.from({ length: pageCount }, (_, i) => ({ loc: pageHref(i + 1), lastmod: newest, changefreq: "daily" })),
     ...categories
       .filter((c) => c.slug !== "other")

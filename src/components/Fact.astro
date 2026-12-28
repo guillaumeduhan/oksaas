@@ -1,0 +1,10 @@
+---
+interface Props {
+  k: string;
+}
+---
+
+<div class="grid grid-cols-[110px_minmax(0,1fr)] gap-4 border-b border-line-2 py-3.5 sm:grid-cols-[160px_minmax(0,1fr)]">
+  <dt class="text-muted">{Astro.props.k}</dt>
+  <dd class="min-w-0 break-words text-[#fafafa]"><slot /></dd>
+</div>

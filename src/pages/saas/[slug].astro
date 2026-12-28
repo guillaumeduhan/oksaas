@@ -1,7 +1,10 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
+import CopyBlock from "../../components/CopyBlock.astro";
+import Fact from "../../components/Fact.astro";
+import LaunchRow from "../../components/LaunchRow.astro";
 import { categoryBySlug, categoryHref } from "../../lib/categories";
-import { SITE, domain, money, mrrText, saleHref, formatDate, itemHref, items, itemsInCategory, label, latest, outboundHref, outboundRel, type Item } from "../../lib/items";
+import { SALES_EMAIL, SELL_URL, SITE, domain, money, mrrText, saleHref, formatDate, itemHref, items, itemsInCategory, label, latest, outboundHref, outboundRel, timeAgo, type Item } from "../../lib/items";
 
 export function getStaticPaths() {
   return items.map((item) => ({ params: { slug: item.slug }, props: { item } }));
@@ -32,6 +35,19 @@ const byDistance = (pool: Item[]) =>
     )
     .slice(0, 6);
 const alternatives = byDistance(category ? itemsInCategory(category.slug) : latest);
+
+const markdown = `# ${item.title}
+
+- Type: ${label(item)}
+- Category: ${category?.name ?? "Other"}
+- Launched: ${formatDate(item.created_at)}
+- Website: ${item.url}
+- Listing: ${SITE}${path}
+
+${summary}`;
+const featureHref = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(`Feature ${item.title} on oksaas.co`)}`;
+const placement = item.is_promoted ? "sponsored" : item.is_featured ? "featured" : undefined;
+const h2 = "border-b border-rule pb-3 text-xs tracking-[0.06em] text-muted";
 ---
 
 <Layout
@@ -62,89 +78,81 @@ const alternatives = byDistance(category ? itemsInCategory(category.slug) : late
     },
   ]}
 >
-  <article class="flex flex-col gap-6">
-    <nav class="text-sm text-muted">
-      <a href="/" class="no-underline">~</a> /{" "}
-      {category ? <a href={categoryHref(category.slug)} class="no-underline">{category.slug}</a> : "saas"} /{" "}
-      <span class="text-subtle">{item.slug}</span>
-    </nav>
+  <nav aria-label="Breadcrumb" class="mb-10 text-muted">
+    <a href="/">~</a> / {category ? <a href={categoryHref(category.slug)}>{category.slug}</a> : <a href="/launches">launches</a>} / <span class="break-words text-soft">{item.slug}</span>
+  </nav>
 
-    <div class="flex items-center gap-5">
-      {
-        item.image_url?.startsWith("http") && (
-          <img
-            src={item.image_url}
-            alt={`${item.title} logo`}
-            width="64"
-            height="64"
-            class="size-16 flex-none rounded-lg border border-line bg-row-hover object-contain"
-            onerror="this.remove()"
-          />
-        )
-      }
-      <div class="flex min-w-0 flex-col gap-1">
-        <h1 class="font-display text-4xl leading-[44px] font-bold break-words text-white">{item.title}</h1>
-        <p class="text-sm text-dim">
-          {item.tag && <span class="text-subtle">{item.tag} · </span>}
-          {host} · launched <time datetime={item.created_at}>{formatDate(item.created_at)}</time>
-          {category && (
-            <>
-              {" · "}
-              <a href={categoryHref(category.slug)} class="no-underline">
-                {category.name}
-              </a>
-            </>
-          )}
-        </p>
-      </div>
-    </div>
-
-    <p class="text-lg leading-8 whitespace-pre-line text-soft">{summary}</p>
-
+  <section class="rise flex items-center gap-4 sm:gap-6" style="animation-delay:200ms">
     {
-      item.sale && (
-        <a href={saleHref(item)} class="self-start bg-sale-bg px-3 py-2 text-sale no-underline hover:bg-sale-bg-hover hover:text-sale">
-          {item.sale.status === "sold" ? "Sold" : "For sale"} · {mrrText(item.sale)}
-          {item.sale.status === "live" && <> · asking {money(item.sale.price)}</>} →
-        </a>
+      item.image_url?.startsWith("http") && (
+        <img src={item.image_url} alt={`${item.title} logo`} width="96" height="96" class="size-16 flex-none border border-chip bg-panel object-contain sm:size-24" onerror="this.remove()" />
       )
     }
+    <div class="min-w-0">
+      <p class="truncate text-muted">$ cat ./launches/{item.slug}.txt</p>
+      <h1 class="mt-1 mb-2 font-display text-[30px] leading-[1.05] font-semibold break-words text-[#fafafa] md:text-[56px]">{item.title}</h1>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-body">
+        <span class="text-accent">● live</span>
+        {placement && <span class:list={["border px-2 py-0.5", item.is_promoted ? "border-sponsored-edge bg-sponsored-card text-sponsored" : "border-accent-edge bg-accent-card text-accent"]}>{placement}</span>}
+        {category && <a href={categoryHref(category.slug)} class="border border-chip px-2 py-0.5 text-body">{category.name}</a>}
+        <span>{label(item)}</span>
+      </p>
+    </div>
+  </section>
+  <p class="rise mt-7 max-w-[960px] font-display text-lg leading-normal whitespace-pre-line text-[#fafafa] md:text-[22px]" style="animation-delay:200ms">{summary}</p>
 
-    <a href={outboundHref(item)} target="_blank" rel={outboundRel(item)} class="self-start no-underline">
-      [ visit {host} ↗ ]
-    </a>
-  </article>
+  <div class="mt-10 flex flex-wrap items-start gap-12 md:mt-12">
+    <div class="flex min-w-0 flex-[999_1_560px] flex-col gap-12 max-md:order-last max-md:basis-full">
+      <section class="rise" style="animation-delay:400ms">
+        <h2 class={h2}>AT A GLANCE</h2>
+        <dl>
+          <Fact k="Launched"><time datetime={item.created_at}>{formatDate(item.created_at)}</time> <span class="text-muted">· <time datetime={item.created_at} data-ago>{timeAgo(item.created_at)}</time></span></Fact>
+          <Fact k="Type">{label(item)}</Fact>
+          {category && <Fact k="Category"><a href={categoryHref(category.slug)}>{category.name}</a></Fact>}
+          {item.sale && <Fact k={item.sale.status === "sold" ? "Sold" : "For sale"}><a href={saleHref(item)} class="text-sale hover:text-sale">{mrrText(item.sale)}{item.sale.status === "live" && ` · asking ${money(item.sale.price)}`} →</a></Fact>}
+          <Fact k="Website"><a href={outboundHref(item)} target="_blank" rel={outboundRel(item)}>{host} ↗</a></Fact>
+        </dl>
+      </section>
+      <div class="rise" style="animation-delay:500ms"><CopyBlock id="listing-md" title="Copy for your agent" text={markdown} /></div>
+    </div>
+
+    <aside class="rise flex min-w-0 flex-[1_1_340px] flex-col gap-8" style="animation-delay:300ms">
+      <section class="border border-accent-edge bg-accent-card p-6 sm:p-7">
+        <h2 class="text-xs tracking-[0.06em] text-muted">TRY IT</h2>
+        <p class="mt-3 mb-1 font-display text-[26px] leading-[1.15] font-semibold break-words text-[#fafafa] sm:text-[32px]">{host}</p>
+        <p class="mb-6 text-muted">launched on oksaas.co <time datetime={item.created_at} data-ago>{timeAgo(item.created_at)}</time></p>
+        <a href={outboundHref(item)} target="_blank" rel={outboundRel(item)} class="flex justify-center gap-2.5 bg-accent p-[18px] text-base font-bold text-bg hover:bg-accent-hover hover:text-bg">Visit the site <span aria-hidden="true">↗</span></a>
+        <p class="mt-3 text-[13px] text-muted">oksaas.co does not test or endorse the products it lists.</p>
+      </section>
+      {
+        !placement && (
+          <section class="border border-sponsored-edge bg-sponsored-card p-6">
+            <h2 class="mb-2 text-[15px] font-medium text-sponsored">Is this yours? Get featured</h2>
+            <p class="mb-4 font-display text-soft">Pin it on the home page, next to the daily launches. Write to us for details.</p>
+            <a href={featureHref} class="inline-block border border-sponsored px-4 py-3 text-sponsored hover:text-sponsored hover:brightness-125">[ get featured ]</a>
+          </section>
+        )
+      }
+      {
+        !item.sale && (
+          <section>
+            <h2 class="mb-2 text-body">Want to sell it instead?</h2>
+            <a href={SELL_URL} target="_blank" rel="noopener" class="inline-block py-1.5 text-sale hover:text-sale">[ + list it for sale ]</a>
+          </section>
+        )
+      }
+    </aside>
+  </div>
 
   {
     alternatives.length > 0 && (
-      <section aria-labelledby="more" class="flex flex-col gap-4">
-        <h2 id="more" class="text-sm font-normal text-muted">
-          {category ? `ALTERNATIVES TO ${item.title.toUpperCase()}` : "MORE LAUNCHES"}
-        </h2>
-        {category && (
-          <p class="text-soft">
-            {item.title} is listed in {category.name}. Other {category.plural} launched around the same time:
-          </p>
-        )}
-        <div class="border-t border-line">
-          {alternatives.map((p) => (
-            <a
-              href={itemHref(p)}
-              class="group flex items-baseline gap-4 border-b border-line py-3 text-soft no-underline hover:text-soft"
-            >
-              <span class="min-w-0 flex-auto truncate">
-                <span class="font-display text-xl font-medium group-hover:text-accent">{p.title}</span>
-                <span class="text-sm text-dim">&#160;— {label(p)}</span>
-              </span>
-              <span class="flex-none text-faint group-hover:text-accent">→</span>
-            </a>
-          ))}
+      <section aria-labelledby="more" class="mt-14">
+        <div class="flex justify-between gap-3 border-b border-rule pb-3 text-xs tracking-[0.06em] text-muted">
+          <h2 id="more">{category ? `ALTERNATIVES TO ${item.title.toUpperCase()}` : "MORE LAUNCHES"}</h2>
+          <span>launched</span>
         </div>
-        {category && (
-          <a href={categoryHref(category.slug)} class="self-start text-sm no-underline">
-            [ all {category.plural} → ]
-          </a>
-        )}
+        <ol>{alternatives.map((p) => <LaunchRow item={p} showCategory={!category} />)}</ol>
+        <p class="mt-3">{category ? <a href={categoryHref(category.slug)}>All {category.plural} →</a> : <a href="/launches">All launches →</a>}</p>
       </section>
     )
   }

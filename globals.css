@@ -1,8 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap");
 
 @import "tailwindcss";
 
-/* Design « A · Terminal » — every color lives here. */
+/* Design « A · Console » — every color lives here. */
 :root {
   --bg: #0a0a0a;
   --accent: #4ade80;
@@ -12,21 +12,26 @@
   --body: #d4d4d4;
   --soft: #e5e7e5;
   --subtle: #a3a3a3;
-  --muted: #8a8a8a;
+  --muted: #a3a3a3;
   --dim: #7b847e;
   --faint: #4b524d;
   --footer: #525252;
   --line: #1a1a1a;
   --line-2: #1f1f1f;
   --panel: #141414;
-  --sponsored-card: #15130a;
-  --sponsored-edge: #2a2510;
-  --accent-card: #0d1710;
-  --accent-edge: #16301d;
+  --sponsored-card: #16140a;
+  --sponsored-edge: #2e2810;
+  --accent-card: #0c1710;
+  --accent-edge: #17331f;
+  --sale-card: #150d1c;
+  --sale-edge: #33204a;
+  --chip: #2a2a2a;
+  --field: #0f0f0f;
+  --code: #0d0d0d;
   --card-sub: #b5b5b5;
   --num: #6b6b6b;
   --rule: #262626;
-  --row-hover: #111411;
+  --row-hover: #121212;
   --sponsored-bg: rgb(26 23 8 / 0.6);
   --sponsored-bg-hover: color-mix(in srgb, var(--sponsored) 14%, transparent);
   --accent-bg: rgb(14 26 18 / 0.6);
@@ -57,6 +62,11 @@
   --color-sponsored-edge: var(--sponsored-edge);
   --color-accent-card: var(--accent-card);
   --color-accent-edge: var(--accent-edge);
+  --color-sale-card: var(--sale-card);
+  --color-sale-edge: var(--sale-edge);
+  --color-chip: var(--chip);
+  --color-field: var(--field);
+  --color-code: var(--code);
   --color-card-sub: var(--card-sub);
   --color-num: var(--num);
   --color-row-hover: var(--row-hover);
@@ -83,7 +93,7 @@
     color: var(--accent-hover);
   }
 
-  a:focus-visible {
+  :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
@@ -108,8 +118,21 @@
   animation: cursor-blink 1.1s ease-in-out infinite;
 }
 
+/* Blocks slide in one after the other on load (delay set inline). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cursor-blink {
+  .cursor-blink,
+  .rise {
     animation: none;
   }
 }

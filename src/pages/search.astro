@@ -1,0 +1,56 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import { categories, categoryHref } from "../lib/categories";
+import { itemsInCategory } from "../lib/items";
+
+const shown = categories.filter((c) => c.slug !== "other" && itemsInCategory(c.slug).length > 0);
+---
+
+<Layout noindex title="Search SaaS | OkSaaS" description="Search every SaaS listed on OkSaaS by name, type, category or website." path="/search">
+  <Hero title="Search SaaS" command="$ grep" />
+  <p id="status" role="status" class="border-b border-rule pb-3 text-xs tracking-[0.06em] text-muted">Search by name, type, category or website, or browse a category.</p>
+  <ol id="results"></ol>
+  <nav id="browse" aria-label="Categories" class="mt-6 flex flex-wrap gap-2">
+    {shown.map((c) => <a href={categoryHref(c.slug)} class="border border-chip px-3 py-2 text-body hover:border-accent">{c.name}</a>)}
+  </nav>
+</Layout>
+
+<script>
+  type Product = { name: string; type: string; category: string; website: string; page: string };
+  const q = (new URLSearchParams(location.search).get("q") ?? "").trim();
+  const status = document.querySelector<HTMLElement>("#status")!, list = document.querySelector<HTMLElement>("#results")!;
+  const MAX = 100;
+
+  const span = (cls: string, text: string) => Object.assign(document.createElement("span"), { className: cls, textContent: text });
+  function row(p: Product) {
+    const li = Object.assign(document.createElement("li"), { className: "border-b border-line" });
+    const a = Object.assign(document.createElement("a"), { href: new URL(p.page).pathname, className: "flex items-center gap-3.5 px-2 py-3 text-inherit hover:bg-row-hover hover:text-inherit" });
+    const main = span("min-w-0 flex-1 truncate", "");
+    main.append(span("font-display text-base font-medium text-[#fafafa]", p.name), span("text-muted", ` — ${p.type}`));
+    a.append(main, span("hidden flex-none border border-chip px-2 py-0.5 text-xs text-muted md:inline", p.category));
+    li.append(a);
+    return li;
+  }
+
+  if (q) {
+    document.querySelector<HTMLInputElement>("#hq")!.value = q;
+    status.textContent = "Searching…";
+    try {
+      const all: Product[] = await fetch("/products.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+      const words = q.toLowerCase().split(/\s+/);
+      const hits = all.filter((p) => {
+        const text = `${p.name} ${p.type} ${p.category} ${p.website}`.toLowerCase();
+        return words.every((w) => text.includes(w));
+      });
+      // Names first: « notion » shows Notion before the tools that only mention it.
+      const inName = (p: Product) => Number(!p.name.toLowerCase().includes(q.toLowerCase()));
+      hits.sort((a, b) => inName(a) - inName(b));
+      list.append(...hits.slice(0, MAX).map(row));
+      status.textContent = hits.length ? `${hits.length} result${hits.length > 1 ? "s" : ""} for “${q}”${hits.length > MAX ? `, first ${MAX} shown` : ""}` : `No result for “${q}”. Try another word, or browse a category.`;
+      document.querySelector<HTMLElement>("#browse")!.hidden = hits.length > 0;
+    } catch {
+      status.textContent = "Search is not available right now. Reload the page, or browse a category.";
+    }
+  }
+</script>

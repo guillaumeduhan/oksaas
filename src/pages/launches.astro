@@ -1,0 +1,14 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import List from "../components/List.astro";
+import { listedText, pageCount, pageItems } from "../lib/items";
+
+const items = pageItems(1);
+const titles = items.slice(0, 3).map((i) => i.title).join(", ");
+---
+
+<Layout title="Latest SaaS launches | OkSaaS" description={`${listedText} on OkSaaS, newest first: ${titles} and more.`} path="/launches">
+  <Hero title="Latest SaaS launches" command="$ ls ./launches" />
+  <List items={items} pageCount={pageCount} heading="LATEST LAUNCHES" />
+</Layout>

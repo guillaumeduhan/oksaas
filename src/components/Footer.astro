@@ -1,5 +1,17 @@
-<footer class="flex flex-col gap-6 text-sm text-footer">
-  <span>© oksaas.co</span>
+---
+import { SUBMIT_URL, listedText, monthText } from "../lib/items";
+---
+
+<footer class="flex flex-col gap-6 border-t border-line-2 px-5 py-7 text-sm text-muted md:px-10">
+  <div class="flex flex-wrap justify-between gap-x-7 gap-y-3">
+    <span>© oksaas.co · {listedText} · {monthText}</span>
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-3">
+      <a href="/launches">/launches</a>
+      <a href="/for-sale">/for-sale</a>
+      <a href="/agents.md">/agents.md</a>
+      <a href={SUBMIT_URL} target="_blank" rel="noopener">[ + submit ]</a>
+    </nav>
+  </div>
   <div class="flex flex-wrap items-center gap-4 opacity-80">
     <a
       href="https://www.producthunt.com/products/oksaas?embed=true&utm_source=badge-featured&utm_medium=badge&utm_source=badge-oksaas"
@@ -16,6 +28,7 @@
         src="https://peerlist.io/api/v1/projects/embed/PRJH8OELADKJD9B7LH9BJNDJON6ENG?showUpvote=false&theme=dark"
         alt="Oksaas.co"
         class="h-14 w-auto"
+        onerror="this.closest('a').remove()"
       />
     </a>
     <a href="https://marketingdb.live" target="_blank"

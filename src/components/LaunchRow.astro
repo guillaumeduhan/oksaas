@@ -1,0 +1,23 @@
+---
+// One launch in a list: name — type, category, age. The whole row opens the product page.
+import { categoryBySlug } from "../lib/categories";
+import { itemHref, label, timeAgo, type Item } from "../lib/items";
+
+interface Props {
+  item: Item;
+  /** Hidden where every row has the same one (category pages). */
+  showCategory?: boolean;
+  delay?: number;
+}
+
+const { item, showCategory = true, delay } = Astro.props;
+const category = showCategory && item.category !== "other" ? categoryBySlug.get(item.category ?? "") : undefined;
+---
+
+<li class:list={["border-b border-line", delay != null && "rise"]} style={delay != null ? `animation-delay:${delay}ms` : undefined}>
+  <a href={itemHref(item)} class="group flex items-center gap-3.5 px-2 py-3 text-inherit hover:bg-row-hover hover:text-inherit">
+    <span class="min-w-0 flex-1 truncate"><span class="font-display text-base font-medium text-[#fafafa] group-hover:text-accent">{item.title}</span><span class="text-muted"> — {label(item)}</span></span>
+    {category && <span class="hidden flex-none border border-chip px-2 py-0.5 text-xs text-muted md:inline">{category.name}</span>}
+    <time datetime={item.created_at} data-ago class="flex-none text-[13px] text-muted">{timeAgo(item.created_at)}</time>
+  </a>
+</li>
