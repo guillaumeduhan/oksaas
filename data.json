@@ -40253,5 +40253,61 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "andrew@ultradispute.com"
+  },
+  {
+    "id": "e1310355-5450-46b5-992d-6499d93fb5c3",
+    "created_at": "2026-12-28T10:35:19Z",
+    "title": "ret4you",
+    "description": "ret4you is a Telegram bot CRM for SaaS teams. Give trial users and webinar attendees separate links to the same bot, greet each group with the right next step and schedule follow-ups by source.",
+    "image_url": "https://ret4you.com/favicon.png",
+    "url": "https://ret4you.com/?utm_source=oksaas&utm_medium=referral&utm_campaign=ret4you_reach_6w",
+    "category": "sales-crm",
+    "tag": "Telegram Bot CRM",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "partnerships@ret4you.com"
+  },
+  {
+    "id": "b4c45fc2-e0e2-42b6-95e2-fe5d6aad9c97",
+    "created_at": "2026-12-28T10:43:52Z",
+    "title": "Hello.",
+    "description": "24/7 AI call assistant and US/Canada business phone with iOS and Android apps: answers calls, captures caller details and summaries, and includes call forwarding, shared team lines and SMS. From $4.50/user/mo billed yearly.",
+    "image_url": "https://tryhello.ai/apple-touch-icon.png",
+    "url": "https://tryhello.ai",
+    "category": "customer-support",
+    "tag": "AI Call Assistant",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "marketing@tryhello.ai"
+  },
+  {
+    "id": "9b193ba0-274b-45f7-97de-302a8217748f",
+    "created_at": "2026-12-28T10:50:27Z",
+    "title": "FriendDoors",
+    "description": "Free online advent calendar: share one invite link, friends hide notes behind 24 doors, and you open one a day until Christmas. No app and no account needed.",
+    "image_url": "https://frienddoors.com/apple-touch-icon.png",
+    "url": "https://frienddoors.com/",
+    "category": "travel-lifestyle",
+    "tag": "Advent Calendar Maker",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "team@frienddoors.com"
+  },
+  {
+    "id": "e6207429-e503-4787-b050-fcefa621ffb0",
+    "created_at": "2026-12-28T10:54:32Z",
+    "title": "Sendvago",
+    "description": "Sendvago combines official WhatsApp Business API messaging, CRM, AI-assisted tools, marketing campaigns and automated subscription renewals.",
+    "image_url": "https://nbg1.your-objectstorage.com/submitator/31sujwtdhu502vanllohqjkomaef",
+    "url": "https://sendvago.com/",
+    "category": "marketing-seo",
+    "tag": "WhatsApp Marketing",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "ettayeb.alaoui@heronplan.com"
   }
 ]
