@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { categories, categoryHref } from "../lib/categories";
-import { AGENT_EMAIL, SALES_EMAIL, SITE, forSale, forSaleLive, itemHref, items, itemsInCategory, label, latest, money, mrrText, saleHref } from "../lib/items";
+import { AGENT_EMAIL, FEATURE_PRICE, PROMOTE_PRICE, SALES_EMAIL, SITE, forSale, forSaleLive, itemHref, items, itemsInCategory, label, latest, money, mrrText, saleHref } from "../lib/items";
 
 // /agents.md — what oksaas.co is and how an AI agent should use it. Rebuilt with the site, so counts stay current.
 export const GET: APIRoute = () => {
@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
 - **Read one product**: every product has its own page with description, product type, launch date, outbound link and alternatives in the same category.
 - **Search everything at once**: [products.json](${SITE}/products.json) holds every listing, newest first, one per line: name, type, category, website, page, launch date.
 - **Follow new launches**: \`/launches\` lists them 20 per page, then \`/page/2\`, \`/page/3\`…
-- **Submit a product** (for a maker, with their consent): fill the form at https://tally.so/r/gDbJaO — contact email, product name, short description, URL and a square logo URL. The free plan is "Listing + Backlink Dofollow". See the rules below.
+- **Submit a product** (for a maker, with their consent): fill the form at https://tally.so/r/gDbJaO — contact email, product name, short description, URL and a square logo URL. The free plan is "Listing + Backlink Dofollow". Paid options in the same form pin the product on the home page: Feature (${FEATURE_PRICE}) or Promote, shown as sponsored (${PROMOTE_PRICE}). Never pick a paid option without your human's approval. See the rules below.
 - **Sell a SaaS** (for its owner, with their consent): fill the form at https://tally.so/r/PR57pd. Listings for sale show the monthly recurring revenue (MRR) and the asking price declared by the seller, and are reviewed before they go live.
 - **Find a SaaS to buy**: \`/for-sale\` lists every project for sale (MRR, asking price, or "sold"); each has a page at \`/for-sale/<slug>\`. Buyers write to ${SALES_EMAIL} and get put in touch with the seller (no commission).
 

@@ -4,7 +4,7 @@ import CopyBlock from "../../components/CopyBlock.astro";
 import Fact from "../../components/Fact.astro";
 import LaunchRow from "../../components/LaunchRow.astro";
 import { categoryBySlug, categoryHref } from "../../lib/categories";
-import { SALES_EMAIL, SELL_URL, SITE, domain, money, mrrText, saleHref, formatDate, itemHref, items, itemsInCategory, label, latest, outboundHref, outboundRel, timeAgo, type Item } from "../../lib/items";
+import { FEATURE_PRICE, PROMOTE_PRICE, SELL_URL, SUBMIT_URL, SITE, domain, money, mrrText, saleHref, formatDate, itemHref, items, itemsInCategory, label, latest, outboundHref, outboundRel, timeAgo, type Item } from "../../lib/items";
 
 export function getStaticPaths() {
   return items.map((item) => ({ params: { slug: item.slug }, props: { item } }));
@@ -45,7 +45,6 @@ const markdown = `# ${item.title}
 - Listing: ${SITE}${path}
 
 ${summary}`;
-const featureHref = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(`Feature ${item.title} on oksaas.co`)}`;
 const placement = item.is_promoted ? "sponsored" : item.is_featured ? "featured" : undefined;
 const h2 = "border-b border-rule pb-3 text-xs tracking-[0.06em] text-muted";
 ---
@@ -128,8 +127,12 @@ const h2 = "border-b border-rule pb-3 text-xs tracking-[0.06em] text-muted";
         !placement && (
           <section class="border border-sponsored-edge bg-sponsored-card p-6">
             <h2 class="mb-2 text-[15px] font-medium text-sponsored">Is this yours? Get featured</h2>
-            <p class="mb-4 font-display text-soft">Pin it on the home page, next to the daily launches. Write to us for details.</p>
-            <a href={featureHref} class="inline-block border border-sponsored px-4 py-3 text-sponsored hover:text-sponsored hover:brightness-125">[ get featured ]</a>
+            <p class="mb-3 font-display text-soft">Pin it on the home page, next to the daily launches.</p>
+            <ul class="mb-4 text-body">
+              <li><span class="text-accent">featured</span> — {FEATURE_PRICE}</li>
+              <li><span class="text-sponsored">sponsored</span> — {PROMOTE_PRICE}</li>
+            </ul>
+            <a href={SUBMIT_URL} target="_blank" rel="noopener" class="inline-block border border-sponsored px-4 py-3 text-sponsored hover:text-sponsored hover:brightness-125">[ get featured ]</a>
           </section>
         )
       }

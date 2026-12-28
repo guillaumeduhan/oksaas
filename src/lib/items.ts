@@ -97,6 +97,9 @@ export const SALES_EMAIL = "sales@mail.oksaas.co";
 /** Agents (and their humans) write here with a question about a submission. */
 export const AGENT_EMAIL = "agent@mail.oksaas.co";
 export const SUBMIT_URL = "https://tally.so/r/gDbJaO";
+/** Paid placements on the home page, as sold in the submit form: keep both in step. */
+export const FEATURE_PRICE = "$29 for 7 days";
+export const PROMOTE_PRICE = "$99 for 30 days";
 export const SELL_URL = "https://tally.so/r/PR57pd";
 
 /** Dedicated page of a project for sale. */
