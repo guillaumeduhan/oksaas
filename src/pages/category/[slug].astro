@@ -70,17 +70,18 @@ const faq = [
     },
   ]}
 >
-  <Hero title={`${heading}.`} />
-  <p class="-mt-8 text-lg leading-8 text-soft">{category.intro}</p>
+  <Hero title={heading} command={`$ ls ./categories/${category.slug}`}>
+    <p class="mt-4 max-w-[800px] font-display text-[17px] leading-relaxed text-body">{category.intro}</p>
+  </Hero>
   <Categories current={category.slug} />
-  <List items={items} page={1} pageCount={1} heading={`${category.name.toUpperCase()} · ${items.length}`} />
+  <List items={items} showCategory={false} heading={`${category.name.toUpperCase()} · ${items.length}`} />
 
-  <section aria-labelledby="faq" class="flex flex-col gap-4">
-    <h2 id="faq" class="text-sm font-normal text-muted">FAQ</h2>
+  <section aria-labelledby="faq" class="mt-14 flex max-w-[800px] flex-col gap-5">
+    <h2 id="faq" class="border-b border-rule pb-3 text-xs tracking-[0.06em] text-muted">FAQ</h2>
     {
       faq.map((f) => (
         <div class="flex flex-col gap-1">
-          <h3 class="font-display text-xl font-medium text-white">{f.q}</h3>
+          <h3 class="font-display text-lg font-medium text-[#fafafa]">{f.q}</h3>
           <p class="text-soft">{f.a}</p>
         </div>
       ))

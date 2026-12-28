@@ -1,0 +1,23 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Hero from "../../components/Hero.astro";
+import SaleRow from "../../components/SaleRow.astro";
+import { SELL_URL, forSale, forSaleLive } from "../../lib/items";
+---
+
+<Layout
+  title="SaaS for sale — MRR and asking price | OkSaaS"
+  description={`${forSaleLive.length} SaaS projects for sale on OkSaaS, with the monthly revenue and asking price declared by the seller. No commission.`}
+  path="/for-sale"
+>
+  <Hero title="SaaS for sale" command="$ ls ./for-sale">
+    <p class="mt-3 text-muted">Figures are declared by the seller. No commission. <a href={SELL_URL} target="_blank" rel="noopener" class="text-sale hover:text-sale">[ + sell yours ]</a></p>
+  </Hero>
+  <section aria-labelledby="t-sale">
+    <div class="flex justify-between gap-3 border-b border-rule pb-3 text-xs tracking-[0.06em] text-muted">
+      <h2 id="t-sale">FOR SALE · <span class="text-sale">{forSaleLive.length} live</span></h2>
+      <span>MRR · asking</span>
+    </div>
+    <ol>{forSale.map((p, i) => <SaleRow item={p} n={i + 1} />)}</ol>
+  </section>
+</Layout>

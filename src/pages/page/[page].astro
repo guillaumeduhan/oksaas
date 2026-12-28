@@ -18,6 +18,6 @@ const titles = items.slice(0, 3).map((i) => i.title).join(", ");
   description={`New SaaS products launched on OkSaaS, page ${page} of ${pageCount}: ${titles} and more.`}
   path={pageHref(page)}
 >
-  <Hero title={`Latest SaaS launches, page ${page}.`} />
-  <List items={items} page={page} pageCount={pageCount} />
+  <Hero title={`Latest SaaS launches, page ${page}`} command="$ ls ./launches" />
+  <List items={items} page={page} pageCount={pageCount} heading={`LATEST LAUNCHES · PAGE ${page}`} />
 </Layout>

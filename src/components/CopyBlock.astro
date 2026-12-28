@@ -1,0 +1,22 @@
+---
+// Text block with a « copy » button: commands for agents, a listing in Markdown.
+interface Props {
+  id: string;
+  title: string;
+  text: string;
+  button?: string;
+  /** Heading level: h2 when the block is a section of its own. */
+  level?: "h2" | "h3";
+}
+
+const { id, title, text, button = "[ copy markdown ]", level: H = "h2" } = Astro.props;
+const lines = text.split("\n");
+---
+
+<section class="min-w-0 border border-rule bg-code">
+  <div class="flex min-h-11 items-center justify-between gap-3 border-b border-rule px-4 py-1">
+    <H class="text-[13px] font-medium text-soft">{title}</H>
+    <button type="button" hidden data-copy={`#${id}`} class="cursor-pointer py-3 text-accent hover:text-accent-hover">{button}</button>
+  </div>
+  <pre class="px-4 py-5 break-words whitespace-pre-wrap text-[13px] leading-[1.75]"><code id={id}>{lines.map((l, i) => <><span class={l.startsWith("#") ? "text-muted" : "text-soft"}>{l}</span>{i < lines.length - 1 ? "\n" : ""}</>)}</code></pre>
+</section>

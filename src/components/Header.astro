@@ -1,50 +1,43 @@
 ---
-const SUBMIT_URL = "https://tally.so/r/gDbJaO";
-const SELL_URL = "https://tally.so/r/PR57pd";
+import { SELL_URL, SUBMIT_URL, listedText } from "../lib/items";
 
 interface Props {
-  /** Homepage: full-width bar with the `$ grep` search and the visitors count. */
-  index?: boolean;
+  /** The homepage already says it under the header. */
+  agentsLink?: boolean;
 }
 
-const { index = false } = Astro.props;
+const { agentsLink = true } = Astro.props;
 ---
 
-{
-  index ? (
-    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-line-2 px-5 py-[18px] text-sm md:px-8">
-      <div class="flex min-w-0 flex-wrap items-center gap-6">
-        <a href="/" class="text-[15px] font-bold text-white no-underline hover:text-white">
-          oksaas<span class="text-accent">.co</span>
-        </a>
-        <label class="flex min-w-0 flex-[1_1_280px] items-center gap-2 border border-rule px-3.5 py-2.5 text-muted sm:min-w-[280px]">
-          <span class="text-accent">$</span>
-          <span>grep</span>
-          <input
-            id="grep"
-            type="search"
-            placeholder="search launches…"
-            autocomplete="off"
-            aria-label="Search launches"
-            class="min-w-0 flex-1 border-0 bg-transparent text-soft outline-none placeholder:text-muted"
-          />
-        </label>
-      </div>
-      <nav class="flex flex-wrap items-center gap-6">
-        <span class="text-muted">23,976 visitors last week</span>
-        <a href={SUBMIT_URL} target="_blank" rel="noopener" class="no-underline">[ + submit ]</a>
-        <a href={SELL_URL} target="_blank" rel="noopener" class="no-underline">[ + sell ]</a>
+<header class="rise flex items-center justify-between gap-4 border-b border-line-2 px-5 py-3.5 text-sm md:px-10" style="animation-delay:100ms">
+  <div class="flex min-w-0 flex-auto items-center gap-5">
+    <a href="/" class="text-base font-bold whitespace-nowrap text-[#fafafa] hover:text-[#fafafa]">oksaas<span class="text-accent">.co</span></a>
+    <form role="search" action="/search" class="flex max-w-[420px] min-w-0 flex-auto items-center gap-2 border border-[#333] bg-field px-3 focus-within:border-accent">
+      <label for="hq" class="text-accent">$</label>
+      <input
+        id="hq"
+        name="q"
+        type="search"
+        autocomplete="off"
+        aria-label="Search SaaS"
+        placeholder="search"
+        class="min-w-0 flex-1 bg-transparent py-[11px] text-base text-[#fafafa] outline-none placeholder:text-muted md:text-sm"
+      />
+    </form>
+  </div>
+  {agentsLink && <p class="hidden text-muted lg:block">For agents: <a href="/agents.md">/agents.md ↗</a></p>}
+  <div class="flex items-center gap-4 whitespace-nowrap">
+    <span class="hidden text-muted lg:inline">{listedText}</span>
+    <a href={SUBMIT_URL} target="_blank" rel="noopener" class="hidden py-2.5 md:inline">[ + submit ]</a>
+    <a href={SELL_URL} target="_blank" rel="noopener" class="hidden py-2.5 text-sale hover:text-sale md:inline">[ + sell ]</a>
+    <details class="relative md:hidden">
+      <summary class="cursor-pointer list-none py-2.5 pl-1 text-soft [&::-webkit-details-marker]:hidden">[ menu ]</summary>
+      <nav aria-label="Mobile" class="absolute top-11 right-0 z-20 flex min-w-[220px] flex-col border border-rule bg-field p-2">
+        <a href="/agents.md" class="p-3">For agents: /agents.md ↗</a>
+        <a href={SUBMIT_URL} target="_blank" rel="noopener" class="p-3">[ + submit ]</a>
+        <a href={SELL_URL} target="_blank" rel="noopener" class="p-3 text-sale hover:text-sale">[ + sell ]</a>
+        <span class="border-t border-rule p-3 text-muted">{listedText}</span>
       </nav>
-    </header>
-  ) : (
-    <header class="flex flex-wrap items-center justify-between gap-3">
-      <a href="/" class="font-semibold text-white no-underline hover:text-white">
-        oksaas<span class="text-accent">.co</span>
-      </a>
-      <nav class="flex flex-wrap gap-5">
-        <a href={SUBMIT_URL} target="_blank" rel="noopener" class="text-accent no-underline">[ + submit ]</a>
-        <a href={SELL_URL} target="_blank" rel="noopener" class="text-accent no-underline">[ + sell ]</a>
-      </nav>
-    </header>
-  )
-}
+    </details>
+  </div>
+</header>

@@ -1,50 +1,63 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Categories from "../components/Categories.astro";
-import IndexRow from "../components/IndexRow.astro";
+import CopyBlock from "../components/CopyBlock.astro";
+import LaunchRow from "../components/LaunchRow.astro";
 import {
-  PAGE_SIZE,
+  AGENT_EMAIL,
   SELL_URL,
   SITE,
+  SUBMIT_URL,
   featured,
-  forSale,
   forSaleFeatured,
   forSaleLive,
   itemHref,
-  items as all,
   label,
-  latest,
+  latestDays,
+  listedText,
   money,
+  monthText,
   mrrText,
   outboundHref,
   outboundRel,
-  pageCount,
-  pageHref,
-  pageItems,
   saleHref,
-  timeAgo,
 } from "../lib/items";
 
-const items = pageItems(1);
-// Hero card: the paid (sponsored, then featured) sale first, else the newest live one.
-const top = forSaleFeatured[0] ?? forSaleLive[0];
+// Design « A · Console » (Claude Design canvas « oksaas.co homepage redesign »): one page, two views.
+const days = latestDays([20, 10]);
+const shown = days.flatMap((d) => d.items);
 const sponsored = featured.filter((f) => f.is_promoted);
 const picks = featured.filter((f) => !f.is_promoted);
+// The paid (sponsored, then featured) sale first, else the newest live one.
+const top = forSaleFeatured[0] ?? forSaleLive[0];
 
-// Left pane: what the middle list shows. « launches » is the default, the others switch in place.
-const panes = [
-  { id: "launches", count: "" },
-  { id: "featured", count: String(picks.length) },
-  { id: "for-sale", count: String(forSale.length) },
-  { id: "sponsored", count: String(sponsored.length) },
+const dayText = (day: string) => new Date(day).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+// Rows slide in one after the other, the later ones together so nobody waits for them.
+const delay = (n: number) => 550 + Math.min(n, 10) * 50;
+
+const commands = `# 1. read the rules
+curl ${SITE}/agents.md
+
+# 2. check the product is not listed yet
+curl -s ${SITE}/products.json | grep -i "example.com"
+
+# 3. fill in the submit form for your human
+open ${SITE}/submit
+
+# 4. it is live once step 2 finds it
+# questions? e-mail ${AGENT_EMAIL}`;
+
+const agentLinks = [
+  { href: "/agents.md", name: "/agents.md", text: "Rules, fields and URLs. Read first." },
+  { href: "/products.json", name: "/products.json", text: "Every listing, one per line: name, type, category, website, page." },
+  { href: SUBMIT_URL, name: "/submit", text: "The submit form. Fill it in for your human." },
+  { href: `mailto:${AGENT_EMAIL}`, name: AGENT_EMAIL, text: "Questions or a problem with a submission? E-mail us." },
 ];
-
-// Search index for `$ grep`: every launch, newest first (title, type, page, age).
-const index = latest.concat(all.filter((i) => i.sale)).map((i) => [i.title, label(i), i.sale ? saleHref(i) : itemHref(i), i.sale ? money(i.sale.price) : timeAgo(i.created_at)]);
+const h2 = "mb-3 text-xs tracking-[0.06em] text-muted";
 ---
 
 <Layout
-  index
+  home
   title="OkSaaS — Launch it. Grow it. Sell it."
   description="OkSaaS lists the newest SaaS launches and the SaaS projects for sale. Launch yours for free with a dofollow backlink, or list it for sale."
   jsonLd={[
@@ -52,7 +65,7 @@ const index = latest.concat(all.filter((i) => i.sale)).map((i) => [i.title, labe
       "@type": "ItemList",
       name: "Latest SaaS launches",
       itemListOrder: "https://schema.org/ItemListOrderDescending",
-      itemListElement: items.map((item, i) => ({
+      itemListElement: shown.map((item, i) => ({
         "@type": "ListItem",
         position: i + 1,
         url: `${SITE}${itemHref(item)}`,
@@ -61,235 +74,144 @@ const index = latest.concat(all.filter((i) => i.sale)).map((i) => [i.title, labe
     },
   ]}
 >
-  <div class="mx-auto max-w-[1280px] px-5 pt-10 pb-20 text-sm md:px-10 md:pt-12">
-    <section class="mb-10 flex flex-wrap items-end justify-between gap-10">
-      <div class="min-w-0 flex-[999_1_520px]">
-        <p class="text-muted">$ cat about.txt</p>
-        <h1 class="mt-2.5 mb-7 text-[32px] leading-[1.05] font-bold tracking-[-0.02em] whitespace-nowrap text-[#fafafa] sm:text-[48px] lg:text-[64px]"><span class="sr-only">Launch it. Grow it. Sell it.</span><span aria-hidden="true" data-type-line="Launch it."><span data-typed>Launch it.</span><span data-cursor hidden class="ml-1.5 inline-block h-[0.85em] w-[0.5em] bg-accent align-[-0.08em]"></span><span data-rest class="text-transparent"></span></span><br /><span aria-hidden="true" data-type-line="Grow it. Sell it."><span data-typed>Grow it. Sell it.</span><span data-cursor class="cursor-blink ml-1.5 inline-block h-[0.85em] w-[0.5em] bg-accent align-[-0.08em]"></span><span data-rest class="text-transparent"></span></span></h1>
-        <div class="-mt-2 flex flex-wrap gap-6 text-muted">
-          <span><span class="text-[#fafafa]">23,976</span> visitors last week</span>
-          <span>For agents: <a href="/agents.md" class="no-underline">/agents.md ↗</a></span>
-        </div>
-      </div>
-      <div class="min-w-0 flex-[1_1_340px]">
-        <h2 class="mb-3 text-xs font-normal tracking-[0.06em] text-muted">$ ls ./for-sale <span class="text-accent">· {forSaleLive.length} live</span></h2>
-        {
-          top ? (
-            <a href={saleHref(top)} class="block border border-accent-edge bg-accent-card p-6 text-inherit no-underline hover:text-inherit">
-              <div class="flex items-baseline justify-between gap-4 text-accent">
-                <span class="truncate text-xl">{top.title}</span>
-                <span class="text-[28px] whitespace-nowrap">{money(top.sale!.price)} ↗</span>
-              </div>
-              <div class="mt-1.5 text-[13px] text-card-sub">{label(top)}</div>
-              <div class="mt-3 text-xs text-muted">{mrrText(top.sale!)}{top.sale!.is_featured || top.sale!.is_promoted ? " · featured" : ""}</div>
-            </a>
-          ) : (
-            <a href={SELL_URL} target="_blank" rel="noopener" class="block border border-dashed border-rule p-6 text-muted no-underline hover:text-accent">Selling your SaaS? [ + sell ]</a>
-          )
-        }
-      </div>
-    </section>
-
-    {
-      featured.length > 0 && (
-        <>
-          <h2 class="mb-3.5 text-sm font-normal text-muted">$ ls ./featured</h2>
-          <div class="mb-12 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
-            {featured.map((f) => (
-              <a
-                href={outboundHref(f)}
-                target="_blank"
-                rel={outboundRel(f)}
-                class:list={[
-                  "block border p-[18px] no-underline",
-                  f.is_promoted ? "border-sponsored-edge bg-sponsored-card text-sponsored hover:text-sponsored" : "border-accent-edge bg-accent-card text-accent hover:text-accent",
-                ]}
-              >
-                <div class="truncate text-base">{f.title}</div>
-                <div class="mt-1.5 truncate text-card-sub">{label(f)}</div>
-                <div class="mt-[18px] text-xs">{f.is_promoted ? "sponsored" : "featured"} ↗</div>
-              </a>
-            ))}
-          </div>
-        </>
-      )
-    }
-
-    <div class="flex flex-wrap items-start gap-10">
-      <aside class="w-full md:w-auto md:max-w-[220px] md:flex-[1_1_200px]">
-        <p class="mb-3.5 text-xs tracking-[0.06em] text-muted">$ cd ./</p>
-        <div class="flex flex-wrap gap-0.5 md:flex-col">
-          {
-            panes.map((p, i) => (
-              <button
-                type="button"
-                data-pane={p.id}
-                aria-pressed={i === 0 ? "true" : "false"}
-                class="flex cursor-pointer justify-between gap-3 border-0 bg-transparent px-3 py-2.5 text-left whitespace-nowrap text-subtle aria-pressed:bg-panel aria-pressed:text-[#fafafa]"
-              >
-                <span><span class="inline-block w-4" data-mark>{i === 0 ? "▸" : ""}</span>{p.id}</span>
-                <span class="text-num">{p.count}</span>
-              </button>
-            ))
-          }
-        </div>
-      </aside>
-
-      <section class="min-w-0 flex-[999_1_560px]">
-      <div data-list="launches">
-        {
-          forSale.length > 0 && (
-            <div class="mb-12">
-              <div class="grid grid-cols-[32px_minmax(0,1fr)_auto_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px_96px] sm:gap-4">
-                <span>#</span><h2 class="font-normal">FOR SALE · <span class="text-accent">{Math.min(5, forSale.length)} latest</span></h2><span class="text-right">MRR</span><span class="text-right">asking</span>
-              </div>
-              {forSale.slice(0, 5).map((p, i) => (
-                <div class="group relative grid grid-cols-[32px_minmax(0,1fr)_auto_auto] items-baseline gap-3 border-b border-line px-2 py-[13px] hover:bg-[#111] sm:grid-cols-[48px_minmax(0,1fr)_96px_96px] sm:gap-4">
-                  <span class="text-num">{String(i + 1).padStart(2, "0")}</span>
-                  <span class="min-w-0 truncate">
-                    <a href={saleHref(p)} class="font-display text-base font-medium text-accent no-underline after:absolute after:inset-0">{p.title}</a>
-                    <span class="text-muted"> — {label(p)}</span>
-                  </span>
-                  <span class="text-right whitespace-nowrap text-muted">{p.sale!.mrr != null ? money(p.sale!.mrr) : "n/a"}</span>
-                  <span class="text-right whitespace-nowrap text-accent">{p.sale!.status === "sold" ? "sold" : money(p.sale!.price)} ↗</span>
-                </div>
-              ))}
-              <div class="pt-4">
-                <button type="button" data-goto="for-sale" class="cursor-pointer border-0 bg-transparent p-0 text-accent hover:opacity-80">View more to sell →</button>
-              </div>
-            </div>
-          )
-        }
-        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
-          <span>#</span><h2 class="font-normal">LATEST LAUNCHES</h2><span class="text-right">{PAGE_SIZE} / page</span>
-        </div>
-        {
-          items.map((p, i) => (
-            <IndexRow n={i + 1} href={itemHref(p)} title={p.title} tag={label(p)} right={timeAgo(p.created_at)} out={{ href: outboundHref(p), rel: outboundRel(p) }} />
-          ))
-        }
-        <div class="flex justify-between pt-5 text-muted">
-          <span>page 1 / {pageCount}</span>
-          {pageCount > 1 && <a href={pageHref(2)} class="no-underline">next →</a>}
-        </div>
-      </div>
-
-      <div data-list="featured" hidden>
-        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
-          <span>#</span><h2 class="font-normal">FEATURED</h2><span></span>
-        </div>
-        {picks.map((p, i) => <IndexRow n={i + 1} href={itemHref(p)} title={p.title} tag={label(p)} right="featured" tone="featured" out={{ href: outboundHref(p), rel: outboundRel(p) }} />)}
-      </div>
-
-      <div data-list="for-sale" hidden>
-        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
-          <span>#</span><h2 class="font-normal">FOR SALE</h2><span class="text-right">asking</span>
-        </div>
-        {
-          forSale.map((p, i) => (
-            <IndexRow n={i + 1} href={saleHref(p)} title={p.title} tag={`${label(p)} · ${mrrText(p.sale!)}`} right={p.sale!.status === "sold" ? "sold" : money(p.sale!.price)} tone="featured" />
-          ))
-        }
-        {forSale.length === 0 && <p class="py-3 text-muted">No project for sale yet. <a href={SELL_URL} target="_blank" rel="noopener" class="no-underline">[ + sell ]</a></p>}
-      </div>
-
-      <div data-list="sponsored" hidden>
-        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
-          <span>#</span><h2 class="font-normal">SPONSORED</h2><span></span>
-        </div>
-        {sponsored.map((p, i) => <IndexRow n={i + 1} href={itemHref(p)} title={p.title} tag={label(p)} right="sponsored" tone="sponsored" out={{ href: outboundHref(p), rel: outboundRel(p) }} />)}
-      </div>
-
-      <div data-list="grep" hidden>
-        <div class="grid grid-cols-[32px_minmax(0,1fr)_auto] gap-3 border-b border-rule px-2 pb-3 text-xs tracking-[0.06em] text-muted sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4">
-          <span>#</span><span data-grep-head>RESULTS</span><span></span>
-        </div>
-        <div data-grep-rows></div>
-      </div>
-
-      <Categories />
-      </section>
+  <section class="mx-auto max-w-[1200px] px-5 pt-10 pb-8 md:px-10 md:pt-14">
+    <div class="rise" style="animation-delay:200ms">
+      <p class="text-muted">For agents: <a href="/agents.md">/agents.md ↗</a></p>
+      <h1 class="mt-3 mb-4 text-[38px] leading-[1.05] font-bold tracking-[-0.02em] text-[#fafafa] md:text-[64px]">Launch it. Grow it. Sell it.<span class="cursor-blink ml-2.5 inline-block h-[0.82em] w-[0.5em] bg-accent align-[-0.06em]" aria-hidden="true"></span></h1>
+      <p class="max-w-[720px] font-display text-[19px] text-body">The SaaS directory humans browse and agents submit to. List your product, get seen, or sell it.</p>
+      <p class="mt-3.5 text-muted"><span class="text-soft">{listedText}</span> · {monthText}</p>
     </div>
+    <nav aria-label="Choose your view" class="rise mt-8 flex flex-wrap gap-2 text-sm sm:gap-3 sm:text-[15px]" style="animation-delay:400ms">
+      {
+        ["human", "agent"].map((v) => (
+          <a
+            href={v === "human" ? "/" : "/?as=agent"}
+            data-as={v}
+            aria-current={v === "human" ? "true" : undefined}
+            class="border border-[#3a3a3a] px-2.5 py-3 text-soft sm:px-[18px] hover:border-accent hover:text-soft aria-[current]:border-accent aria-[current]:bg-accent aria-[current]:font-bold aria-[current]:text-bg"
+          >
+            {v === "human" ? "[ I'm a human ]" : "[ I'm an agent ]"}
+          </a>
+        ))
+      }
+    </nav>
+  </section>
+
+  <div data-view="human" class="mx-auto mt-2 flex max-w-[1200px] flex-wrap items-start gap-12 px-5 pb-16 md:px-10">
+    <div class="min-w-0 flex-[999_1_560px] max-md:w-full max-md:flex-none">
+      <div class="rise flex justify-between gap-3 border-b border-rule pb-3" style="animation-delay:500ms">
+        <h2 class="text-xs tracking-[0.06em] text-muted">LATEST LAUNCHES</h2>
+        <a href="/launches" class="text-[13px]">all →</a>
+      </div>
+      {
+        days.map((d, n) => (
+          <section class="mt-6">
+            <h3 class="rise mb-1 text-[13px] font-medium text-accent" style={`animation-delay:${delay(n * 10)}ms`}>
+              ## <span data-day={d.day}>{dayText(d.day)}</span> <span class="font-normal text-muted">· {d.total} {d.total > 1 ? "launches" : "launch"}</span>
+            </h3>
+            <ol>{d.items.map((item, i) => <LaunchRow item={item} delay={delay(n * 10 + i)} />)}</ol>
+          </section>
+        ))
+      }
+      <p class="mt-5"><a href="/launches">See all launches →</a></p>
+      <Categories />
+    </div>
+
+    <aside aria-label="Sponsored, featured and for sale" class="flex min-w-0 flex-[1_1_300px] flex-col gap-8 max-md:contents">
+      {
+        [
+          { cmd: "$ ls ./sponsored", list: sponsored, word: "sponsored", box: "border-sponsored-edge bg-sponsored-card", color: "text-sponsored" },
+          { cmd: "$ ls ./featured", list: picks, word: "featured", box: "border-accent-edge bg-accent-card", color: "text-accent" },
+        ]
+          .filter((b) => b.list.length > 0)
+          .map((b) => (
+            <section class="rise max-md:order-first max-md:w-full max-md:flex-none" style="animation-delay:500ms">
+              <h2 class={h2}>{b.cmd}</h2>
+              <ul class="flex flex-col gap-1.5">
+                {b.list.map((f) => (
+                  <li>
+                    <a href={outboundHref(f)} target="_blank" rel={outboundRel(f)} class:list={["flex justify-between gap-3 border p-3.5 text-body hover:text-body hover:brightness-125", b.box]}>
+                      <span class="min-w-0"><span class={b.color}>{f.title}</span> — {label(f)}</span>
+                      <span class:list={["whitespace-nowrap", b.color]}>{b.word} ↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+      }
+      <section class="rise max-md:order-last max-md:w-full max-md:flex-none" style="animation-delay:600ms">
+        <h2 class={h2}>$ ls ./for-sale <span class="text-sale">· {forSaleLive.length} live</span></h2>
+        {
+          top && (
+            <a href={saleHref(top)} class="block border border-sale-edge bg-sale-card p-4 text-inherit hover:text-inherit hover:brightness-125">
+              <span class="flex items-baseline justify-between gap-3 text-sale">
+                <span class="truncate text-[15px]">{top.title}</span>
+                <span class="text-lg whitespace-nowrap">{money(top.sale!.price)} ↗</span>
+              </span>
+              <span class="mt-1 block text-body">{label(top)}</span>
+              <span class="mt-2.5 block text-xs text-muted">{mrrText(top.sale!)} · asking {money(top.sale!.price)}</span>
+            </a>
+          )
+        }
+        <p class="mt-3 flex flex-wrap gap-4">
+          <a href="/for-sale" class="text-sale hover:text-sale">View all for sale →</a>
+          <a href={SELL_URL} target="_blank" rel="noopener" class="text-sale hover:text-sale">[ + sell ]</a>
+        </p>
+      </section>
+      <section class="rise border border-rule p-4 max-md:order-last max-md:w-full max-md:flex-none" style="animation-delay:650ms">
+        <h2 class={h2}>Sending an agent?</h2>
+        <p class="text-body">Point it to <a href="/agents.md">/agents.md</a>. It explains how to submit a product. Agents can also write to <a href={`mailto:${AGENT_EMAIL}`}>{AGENT_EMAIL}</a>.</p>
+      </section>
+    </aside>
   </div>
 
-  <script is:inline type="application/json" id="grep-index" set:html={JSON.stringify(index)} />
-  <script>
-    const lists = [...document.querySelectorAll<HTMLElement>("[data-list]")];
-    const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-pane]")];
-    let pane = "launches";
+  <div data-view="agent" id="agent" class="mx-auto flex max-w-[1200px] flex-wrap items-start gap-10 px-5 pb-16 md:px-10">
+    <div class="min-w-0 flex-[999_1_560px] max-md:w-full max-md:flex-none">
+      <CopyBlock id="agent-commands" title="agent quick start" text={commands} button="[ copy all ]" />
+    </div>
+    <aside aria-label="Links for agents" class="flex min-w-0 flex-[1_1_300px] flex-col gap-6">
+      <section>
+        <h2 class={h2}>$ ls ./for-agents</h2>
+        <ul class="flex flex-col gap-1.5">
+          {
+            agentLinks.map((l) => (
+              <li>
+                <a href={l.href} class="block border border-rule p-3.5 break-words hover:border-accent">
+                  {l.name}
+                  <span class="mt-0.5 block text-[13px] text-muted">{l.text}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      <section class="border border-rule p-4">
+        <h2 class="mb-2.5 text-[13px] font-medium text-soft">After you submit</h2>
+        <p class="text-body">received → in review → <span class="text-accent">live</span>. A live product has its own page and appears in <a href="/products.json">/products.json</a>. Submissions that break <a href="/agents.md">the rules</a> are not published.</p>
+      </section>
+    </aside>
+  </div>
 
-    const show = (id: string) => lists.forEach((l) => (l.hidden = l.dataset.list !== id));
-
-    buttons.forEach((b) =>
-      b.addEventListener("click", () => {
-        pane = b.dataset.pane!;
-        buttons.forEach((x) => {
-          const on = x === b;
-          x.setAttribute("aria-pressed", String(on));
-          x.querySelector("[data-mark]")!.textContent = on ? "▸" : "";
-        });
-        if (input) input.value = "";
-        show(pane);
-      }),
-    );
-
-    // « View more to sell → » opens the for-sale pane.
-    document.querySelector("[data-goto]")?.addEventListener("click", () => {
-      document.querySelector<HTMLButtonElement>('[data-pane="for-sale"]')?.click();
-    });
-
-    // Hero: types « Launch it. / Grow it. Sell it. » once; the text is already there without JS or with Reduce Motion.
-    const lines = [...document.querySelectorAll<HTMLElement>("[data-type-line]")].map((el) => ({
-      full: el.dataset.typeLine!,
-      typed: el.querySelector<HTMLElement>("[data-typed]")!,
-      rest: el.querySelector<HTMLElement>("[data-rest]")!,
-      cursor: el.querySelector<HTMLElement>("[data-cursor]")!,
-    }));
-    if (lines.length === 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const total = lines[0].full.length + lines[1].full.length;
-      const draw = (n: number) => {
-        let left = n;
-        lines.forEach((l, i) => {
-          const k = Math.max(0, Math.min(left, l.full.length));
-          left -= l.full.length;
-          l.typed.textContent = l.full.slice(0, k);
-          l.rest.textContent = l.full.slice(k);
-          const here = i === 0 ? n < l.full.length : n >= lines[0].full.length;
-          l.cursor.hidden = !here;
-          l.cursor.classList.toggle("cursor-blink", n >= total);
-        });
+  <!-- Without JavaScript both views show, one under the other. The choice is applied before first paint. -->
+  <script is:inline>
+    (() => {
+      const views = document.querySelectorAll("[data-view]"), links = document.querySelectorAll("[data-as]");
+      const show = (as) => {
+        views.forEach((v) => (v.style.display = v.dataset.view === as ? "" : "none"));
+        links.forEach((l) => (l.dataset.as === as ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current")));
       };
-      let n = 0;
-      draw(0);
-      setTimeout(() => {
-        const t = setInterval(() => {
-          draw(++n);
-          if (n >= total) clearInterval(t);
-        }, 75);
-      }, 400);
-    }
-
-    // `$ grep`: filters every launch by name or type, results replace the list until the field is cleared.
-    const input = document.querySelector<HTMLInputElement>("#grep");
-    const index: [string, string, string, string][] = JSON.parse(document.querySelector("#grep-index")!.textContent || "[]");
-    const rows = document.querySelector<HTMLElement>("[data-grep-rows]")!;
-    const head = document.querySelector<HTMLElement>("[data-grep-head]")!;
-    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-
-    input?.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      if (!q) return show(pane);
-      const hits = index.filter(([t, tag]) => t.toLowerCase().includes(q) || tag.toLowerCase().includes(q)).slice(0, 50);
-      head.textContent = `${hits.length === 50 ? "50+" : hits.length} RESULTS FOR "${q.toUpperCase()}"`;
-      rows.innerHTML = hits.length
-        ? hits
-            .map(
-              ([t, tag, href, right], i) =>
-                `<div class="group relative grid grid-cols-[32px_minmax(0,1fr)_auto] items-baseline gap-3 border-b border-line px-2 py-[13px] hover:bg-[#111] sm:grid-cols-[48px_minmax(0,1fr)_96px] sm:gap-4"><span class="text-num">${String(i + 1).padStart(2, "0")}</span><span class="min-w-0 truncate"><a href="${esc(href)}" class="font-display text-base font-medium text-[#f5f5f5] no-underline after:absolute after:inset-0 hover:text-accent">${esc(t)}</a><span class="text-muted"> — ${esc(tag)}</span></span><span class="text-right whitespace-nowrap text-muted">${esc(right)}</span></div>`,
-            )
-            .join("")
-        : `<p class="px-2 py-3 text-muted">grep: no match</p>`;
-      show("grep");
-    });
+      const read = () => (new URLSearchParams(location.search).get("as") === "agent" ? "agent" : "human");
+      links.forEach((l) =>
+        l.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          history.pushState(null, "", l.getAttribute("href"));
+          show(l.dataset.as);
+        }),
+      );
+      addEventListener("popstate", () => show(read()));
+      show(read());
+    })();
   </script>
 </Layout>

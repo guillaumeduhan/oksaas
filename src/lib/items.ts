@@ -94,6 +94,9 @@ export const forSaleFeatured = [
 
 /** Buyers write here; Guillaume puts them in touch with the seller (no commission). */
 export const SALES_EMAIL = "sales@mail.oksaas.co";
+/** Agents (and their humans) write here with a question about a submission. */
+export const AGENT_EMAIL = "agent@mail.oksaas.co";
+export const SUBMIT_URL = "https://tally.so/r/gDbJaO";
 export const SELL_URL = "https://tally.so/r/PR57pd";
 
 /** Dedicated page of a project for sale. */
@@ -118,7 +121,23 @@ export const pageCount = Math.max(1, Math.ceil(latest.length / PAGE_SIZE));
 
 export const pageItems = (page: number) => latest.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-export const pageHref = (page: number) => (page <= 1 ? "/" : `/page/${page}`);
+export const pageHref = (page: number) => (page <= 1 ? "/launches" : `/page/${page}`);
+
+/** Launches of the last two days that have some, newest day first: `total` counts the whole day, `items` is cut to `max`. */
+export function latestDays(max: number[]): { day: string; total: number; items: Item[] }[] {
+  const byDay = new Map<string, Item[]>();
+  for (const i of latest) {
+    const day = i.created_at.slice(0, 10);
+    if (!byDay.has(day) && byDay.size === max.length) break;
+    byDay.set(day, [...(byDay.get(day) ?? []), i]);
+  }
+  return [...byDay].map(([day, list], n) => ({ day, total: list.length, items: list.slice(0, max[n]) }));
+}
+
+/** "2,927 SaaS listed" and "1,935 added in December 2026" (month of the newest launch): true whenever the site is read. */
+export const listedText = `${items.length.toLocaleString("en-US")} SaaS listed`;
+const month = latest[0]?.created_at.slice(0, 7) ?? "";
+export const monthText = `${items.filter((i) => i.created_at.startsWith(month)).length.toLocaleString("en-US")} added in ${new Date(`${month}-01`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}`;
 
 export const formatDate = (date: string) =>
   new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
