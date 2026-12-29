@@ -40309,5 +40309,19 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "ettayeb.alaoui@heronplan.com"
+  },
+  {
+    "id": "2ae4a5a5-86de-4ab7-95f0-f2af55e78301",
+    "created_at": "2026-12-29T09:22:00Z",
+    "title": "AI Boyfriend Call",
+    "description": "Browser-based SFW fictional AI voice and HD video roleplay studio with 100 global accents, a free daily 30s live voice call and 3 texts (no sign-up), and non-expiring one-time passes from $9.90.",
+    "image_url": "https://aiboyfriendcall.com/favicon.ico",
+    "url": "https://aiboyfriendcall.com/",
+    "category": "ai-agents",
+    "tag": "AI Voice Roleplay",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "submit@nene.video"
   }
 ]
