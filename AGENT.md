@@ -75,6 +75,7 @@ Dates are relative to the current year. Convert them to ISO 8601 UTC (`YYYY-MM-D
 - Every `id` must be unique: always generate a fresh UUID, never reuse or hand-write one (product page slugs are keyed by id).
 - Preserve entry order: most recent submission first within the appended block (matches how the user pastes them).
 - Skip entries missing critical fields (URL or title).
+- No adult content, ever: skip porn, NSFW or "uncensored" generators, undress tools, AI girlfriends/boyfriends and 18+ games. Check the site itself (title, menu, links), not only the submitted description, which often hides it.
 
 ## Tweet format (generated after every batch)
 

@@ -1393,20 +1393,6 @@
     "email": "sebastianjanuary0@gmail.com"
   },
   {
-    "id": "4f2cbd4c-92c7-43d2-a52b-73f9c5a2b0e4",
-    "created_at": "2026-02-05T19:47:00Z",
-    "title": "Ai Angels",
-    "description": "AI girlfriend platform with chat and companion videos.",
-    "image_url": "https://submitsaas.com/images/product-icon-6ee883d5-e82e-4ce5-b7f4-81d06e7c600a.jpg",
-    "url": "https://www.aiangels.io",
-    "category": "travel-lifestyle",
-    "tag": "AI Companion Chat",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "aiangels567@gmail.com"
-  },
-  {
     "id": "a3f5d6b7-4a12-4e83-b5fd-12b8e1c2f442",
     "created_at": "2026-02-05T15:38:00Z",
     "title": "Interhubz",
@@ -9007,20 +8993,6 @@
     "email": "getvoqra@inboxpad.com"
   },
   {
-    "id": "727bd428-f4fb-4bac-b7f0-119b4bafc46f",
-    "created_at": "2026-06-02T00:53:12Z",
-    "title": "ExploreGF",
-    "description": "Users explore trending AI girlfriend characters, compare features, and filter based on their preferences, instead of signing up with multiple sites.",
-    "image_url": "https://submitsaas.com/images/product-icon-7c61f6c4-2fbc-4c99-8ec1-b6ec9a0d3b5d.jpg",
-    "url": "https://exploregf.com",
-    "category": "directories",
-    "tag": "AI Girlfriend Directory",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "exploregf@inboxpad.com"
-  },
-  {
     "id": "1958d7ca-27ba-4dfd-b1e2-6c3223504f71",
     "created_at": "2026-06-02T00:39:29Z",
     "title": "Workatool",
@@ -12983,20 +12955,6 @@
     "email": "hello+dizzy@vibebeats.ai"
   },
   {
-    "id": "3dcc9a9b-02f8-4525-937e-f3ae7405a1f1",
-    "created_at": "2026-11-27T01:01:48Z",
-    "title": "Unlimited AI Chat",
-    "description": "Free AI chat with no account, no login and no message caps, built for brainstorming, long-form fiction and character roleplay in 17 languages.",
-    "image_url": "https://unlimitedai.chat/apple-touch-icon.png",
-    "url": "https://unlimitedai.chat",
-    "category": "ai-agents",
-    "tag": "AI Chatbot",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "dlai@mail.grokbot.com"
-  },
-  {
     "id": "bc883046-acbe-4e8a-9e10-e0fc9f0d9cad",
     "created_at": "2026-11-27T01:09:09Z",
     "title": "Peektok",
@@ -13387,20 +13345,6 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "ben@underheard.ai"
-  },
-  {
-    "id": "a59df41f-ded3-4bdf-90b6-2d8c8e4891ed",
-    "created_at": "2026-11-28T23:01:39Z",
-    "title": "VideoAny",
-    "description": "VideoAny is an online creative studio for Polish-speaking users. Generate videos from text or images, create AI images and audio, and start with free credits.",
-    "image_url": "https://cdn.videoany.pl/logo.png",
-    "url": "https://videoany.pl/",
-    "category": "ai-image-video",
-    "tag": "AI Video Generator",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "gaovava88@gmail.com"
   },
   {
     "id": "da61bc23-9b90-424e-a86c-4a1ca13c63b4",
@@ -14591,48 +14535,6 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "hllrswt@gmail.com"
-  },
-  {
-    "id": "ddb205c3-41b8-4b8a-970d-4db08d2d61ea",
-    "created_at": "2026-12-01T14:15:18Z",
-    "title": "VideoAny",
-    "description": "VideoAny is a creative AI studio that makes videos, images and audio from text or images. The Belgian site offers Dutch and French versions and free starter credits.",
-    "image_url": "https://cdn.videoany.be/logo.png",
-    "url": "https://videoany.be/",
-    "category": "ai-image-video",
-    "tag": "AI Video Generator",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "gaovava88@gmail.com"
-  },
-  {
-    "id": "93c34c3c-cf03-4b64-8431-2e77d367760b",
-    "created_at": "2026-12-01T14:15:40Z",
-    "title": "VideoAny",
-    "description": "VideoAny is a Swedish-language AI studio for turning text and images into videos, generating and editing images, and making voices, music and sound effects. New users can start with free credits.",
-    "image_url": "https://videoany.se/logo.png",
-    "url": "https://videoany.se/",
-    "category": "ai-image-video",
-    "tag": "AI Video Generator",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "support@videoany.se"
-  },
-  {
-    "id": "75fd6bd8-a0c9-421f-94a3-a9192244ddaf",
-    "created_at": "2026-12-01T14:16:03Z",
-    "title": "VideoAny",
-    "description": "VideoAny is a Brazilian Portuguese creative AI studio for making videos, images and audio from text or visual references. New users can try promotional credits. Some models support lawful adult creative work under the site rules on consent and legality.",
-    "image_url": "https://cdn.videoany.com.br/logo.png",
-    "url": "https://videoany.com.br/",
-    "category": "ai-image-video",
-    "tag": "AI Video Generator",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "support@videoany.com.br"
   },
   {
     "id": "1cad4618-d972-44ff-9045-b0ed9ccbe2b5",
@@ -17351,20 +17253,6 @@
     "email": "support@bluereflectionquartet.xyz"
   },
   {
-    "id": "667f46ce-2844-4b46-9cae-f2e9064bc609",
-    "created_at": "2026-12-09T15:44:18Z",
-    "title": "Apostate Verity",
-    "description": "Apostate Verity demo reference: browser play, Windows v0.1.10 install steps, boss guides, and patch notes from KitDa Games' itch.io listing.",
-    "image_url": "",
-    "url": "https://apostateverity.xyz",
-    "category": "other",
-    "tag": "Game Guide",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "support@apostateverity.xyz"
-  },
-  {
     "id": "f981dac0-288f-4035-b789-3d3ee0336785",
     "created_at": "2026-12-09T15:47:41Z",
     "title": "Krillion Play",
@@ -19421,20 +19309,6 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "tpm@fleetapt.com"
-  },
-  {
-    "id": "50acf380-f2ce-4761-a578-5fa9e634ada5",
-    "created_at": "2026-12-14T11:24:39Z",
-    "title": "Kitloom",
-    "description": "Kitloom turns one product idea into a content kit: consistent scene and lifestyle images, short video clips and captions for product pages, Instagram, TikTok and ads. Freemium with 5 free credits.",
-    "image_url": "https://kitloom.app/apple-touch-icon.png",
-    "url": "https://kitloom.app",
-    "category": "ai-image-video",
-    "tag": "Product Content Generator",
-    "is_promoted": false,
-    "is_featured": false,
-    "likes_count": 0,
-    "email": "fantasy130140@gmail.com"
   },
   {
     "id": "aae092cb-25df-46ba-8f22-994b32b373b6",
