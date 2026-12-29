@@ -40309,5 +40309,19 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "ettayeb.alaoui@heronplan.com"
+  },
+  {
+    "id": "8ffa3b8e-5bc6-46af-a969-81af2566c0a0",
+    "created_at": "2026-12-29T09:22:30Z",
+    "title": "AI Video Call",
+    "description": "Live 1-on-1 browser AI video and voice calling studio with camera off by default, daily 30s free voice call, zero biometric training, and one-time passes from $9.90 (no subscription).",
+    "image_url": "https://aivideocall.org/favicon.ico",
+    "url": "https://aivideocall.org/",
+    "category": "ai-agents",
+    "tag": "AI Video Call",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "submit@nene.video"
   }
 ]
