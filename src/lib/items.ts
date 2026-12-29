@@ -142,6 +142,9 @@ export const listedText = `${items.length.toLocaleString("en-US")} SaaS listed`;
 const month = latest[0]?.created_at.slice(0, 7) ?? "";
 export const monthText = `${items.filter((i) => i.created_at.startsWith(month)).length.toLocaleString("en-US")} added in ${new Date(`${month}-01`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}`;
 
+/** Written by hand, not measured: update it here. */
+export const VISITORS_TEXT = "31,834 visitors yesterday";
+
 export const formatDate = (date: string) =>
   new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
