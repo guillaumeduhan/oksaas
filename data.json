@@ -48303,5 +48303,19 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "hello@osforbiz.com"
+  },
+  {
+    "id": "b0dab7d3-71bc-4cd1-bc2d-0982504e5070",
+    "created_at": "2026-12-30T22:12:25Z",
+    "title": "Vicin",
+    "description": "Vicin is a marketing and SEO tool for tracking how customers discover individual business locations. Compare Google Maps rankings across a neighborhood and see which competitors and sources appear in AI answers about local services.",
+    "image_url": "https://www.vicin.io/favicon-180.png",
+    "url": "https://www.vicin.io",
+    "category": "marketing-seo",
+    "tag": "Local SEO Tracking",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "mattparkdmg@gmail.com"
   }
 ]
