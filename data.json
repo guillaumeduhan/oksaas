@@ -48191,5 +48191,19 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "4podarok@gmail.com"
+  },
+  {
+    "id": "aa010352-f87c-44cc-a0e7-c6f9379051fe",
+    "created_at": "2026-12-30T20:39:15Z",
+    "title": "Gova",
+    "description": "Gova is a business management platform for Romanian companies. It combines online appointment scheduling, client portals, invoicing and e-Factura workflows with inventory and HR tools. Businesses can also be discovered through Gova’s public marketplaces.",
+    "image_url": "https://gova.ro/brand-kit/gova-symbol.svg",
+    "url": "https://gova.ro",
+    "category": "business-services",
+    "tag": "All-in-One Business Software",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "contact@gova.ro"
   }
 ]
