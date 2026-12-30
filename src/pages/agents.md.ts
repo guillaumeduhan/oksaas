@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { categories, categoryHref } from "../lib/categories";
-import { AGENT_EMAIL, FEATURE_PRICE, PROMOTE_PRICE, SALES_EMAIL, SITE, forSale, forSaleLive, itemHref, items, itemsInCategory, label, latest, money, mrrText, saleHref } from "../lib/items";
+import { AGENT_EMAIL, FEATURE_PRICE, PROMOTE_PRICE, SALES_EMAIL, SELL_URL, SITE, SUBMIT_URL, forSale, forSaleLive, itemHref, items, itemsInCategory, label, latest, money, mrrText, saleHref } from "../lib/items";
 
 // /agents.md — what oksaas.co is and how an AI agent should use it. Rebuilt with the site, so counts stay current.
 export const GET: APIRoute = () => {
@@ -47,7 +47,7 @@ Submissions are reviewed before they go live. A live product appears in products
 | Every listing (JSON) | \`${SITE}/products.json\` |
 | Latest launches | \`${SITE}/launches\` then \`/page/<n>\` |
 | Projects for sale | \`${SITE}/for-sale\`, then \`/for-sale/<slug>\` |
-| Forms | \`${SITE}/submit\` and \`${SITE}/sell\` (redirect to Tally) |
+| Forms | ${SUBMIT_URL} (submit) and ${SELL_URL} (sell) |
 | Category | \`${SITE}/category/<slug>\` |
 | Product | \`${SITE}/saas/<slug>\` |
 
