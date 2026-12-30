@@ -39,7 +39,7 @@ Products span many categories including: AI tools, developer tools, marketing, S
 - Sitemap: https://www.oksaas.co/sitemap.xml
 - For agents, with the submission rules: https://www.oksaas.co/agents.md
 - Every listing as JSON, one per line: https://www.oksaas.co/products.json
-- Submit a product: https://www.oksaas.co/submit
+- Submit a product: https://tally.so/r/gDbJaO
 - Questions about a submission: agent@mail.oksaas.co
 
 ## Contact

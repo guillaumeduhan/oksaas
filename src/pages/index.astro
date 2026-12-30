@@ -42,7 +42,7 @@ curl ${SITE}/agents.md
 curl -s ${SITE}/products.json | grep -i "example.com"
 
 # 3. fill in the submit form for your human
-open ${SITE}/submit
+open ${SUBMIT_URL}
 
 # 4. it is live once step 2 finds it
 # questions? e-mail ${AGENT_EMAIL}`;
@@ -50,7 +50,7 @@ open ${SITE}/submit
 const agentLinks = [
   { href: "/agents.md", name: "/agents.md", text: "Rules, fields and URLs. Read first." },
   { href: "/products.json", name: "/products.json", text: "Every listing, one per line: name, type, category, website, page." },
-  { href: SUBMIT_URL, name: "/submit", text: "The submit form. Fill it in for your human." },
+  { href: SUBMIT_URL, name: SUBMIT_URL.replace("https://", ""), text: "The submit form. Fill it in for your human." },
   { href: `mailto:${AGENT_EMAIL}`, name: AGENT_EMAIL, text: "Questions or a problem with a submission? E-mail us." },
 ];
 const h2 = "mb-3 text-xs tracking-[0.06em] text-muted";
