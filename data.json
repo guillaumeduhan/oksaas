@@ -49759,5 +49759,47 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "love05021103@gmail.com"
+  },
+  {
+    "id": "240782e6-c9a7-4154-be40-23c4c6c66a26",
+    "created_at": "2026-12-31T11:38:12Z",
+    "title": "QuizQuip",
+    "description": "Revision notes, quizzes, topical questions and original practice papers for Singapore Secondary, Cambridge IGCSE and UK GCSE. Notes are free to read.",
+    "image_url": "https://quizquip.com/images/logo.png",
+    "url": "https://quizquip.com",
+    "category": "education",
+    "tag": "Exam Revision",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "sudoai.dev@gmail.com"
+  },
+  {
+    "id": "fb0e74f9-2a9a-4c13-8457-9b366b0fadb3",
+    "created_at": "2026-12-31T12:05:39Z",
+    "title": "BayPilot",
+    "description": "Free sailing app for the web and Android: plan a route with distance and passage time, check the wind and wave forecast for a chosen point, and export the route to GPX. For skippers planning day sails and longer passages; it also has an anchor alarm.",
+    "image_url": "https://baypilot.app/landing/favicon/bp-android-dark-512.png",
+    "url": "https://baypilot.app/",
+    "category": "travel-lifestyle",
+    "tag": "Sailing Navigation",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "community@baypilot.app"
+  },
+  {
+    "id": "8e14d02c-ae75-41a9-b761-fb4202af47fe",
+    "created_at": "2026-12-31T12:24:36Z",
+    "title": "Voice Art",
+    "description": "Browser-based AI voice generator that combines text to speech, voice cloning and voice design in one workspace, to turn written scripts into natural-sounding speech.",
+    "image_url": "https://voiceart.app/logo.png",
+    "url": "https://voiceart.app/",
+    "category": "ai-image-video",
+    "tag": "AI Voice Generator",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@voiceart.app"
   }
 ]
