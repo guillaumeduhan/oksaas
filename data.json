@@ -50039,5 +50039,33 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "info@asphalt-calculator.work"
+  },
+  {
+    "id": "e50ae085-3618-4aa4-bcb7-ea7350355699",
+    "created_at": "2026-12-31T15:48:01Z",
+    "title": "SafeSpend",
+    "description": "Cash planner for freelancers with irregular income: see what you can safely spend today after upcoming bills, tax reserves and a cash buffer. Data stays in your browser, with no account or bank connection. $21 once.",
+    "image_url": "https://safespendhq.com/icons/apple-touch-icon.png",
+    "url": "https://safespendhq.com/",
+    "category": "finance",
+    "tag": "Cash Planner",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "baaz@safespendhq.com"
+  },
+  {
+    "id": "ce39c361-cf14-4b26-948e-b3699c45cc9e",
+    "created_at": "2026-12-31T15:52:32Z",
+    "title": "DepotSieger",
+    "description": "German brokerage comparison and savings plan calculator. Adjust monthly contributions, investment horizon, assumed returns and fees to compare scenarios without creating an account.",
+    "image_url": "https://depotsieger.com/apple-touch-icon.svg",
+    "url": "https://depotsieger.com/",
+    "category": "finance",
+    "tag": "Broker Comparison",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "kontakt@depotsieger.com"
   }
 ]
