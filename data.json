@@ -50697,5 +50697,47 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "stratixsolution@yahoo.com"
+  },
+  {
+    "id": "f8d0070a-1910-43aa-a890-91c7869ddb61",
+    "created_at": "2026-12-31T22:08:57Z",
+    "title": "JustAbsurd",
+    "description": "30 free browser games and creative experiments for people who like quick challenges, from slicing a shape in half to drawing a mandala. In English, with no downloads or sign-ups.",
+    "image_url": "https://justabsurd.com/apple-touch-icon.png",
+    "url": "https://justabsurd.com/",
+    "category": "travel-lifestyle",
+    "tag": "Browser Games",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "info@justabsurd.com"
+  },
+  {
+    "id": "c8e9f2f2-00ab-474f-9017-3c6e84581355",
+    "created_at": "2026-12-31T22:19:56Z",
+    "title": "AIStartupSEO",
+    "description": "AI marketing agent for solo founders: your own AI browser agent submits your SaaS to 490+ directories, starting with 30 for free, then drafts posts and pitches for communities, newsletters and blogs. You approve each one.",
+    "image_url": "https://aistartupseo.com/apple-icon.png",
+    "url": "https://aistartupseo.com/",
+    "category": "marketing-seo",
+    "tag": "Directory Submissions",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "aistartupseo.3ae71246@aistartup.email"
+  },
+  {
+    "id": "685bd329-ac9c-4d4d-b792-e79664535f29",
+    "created_at": "2026-12-31T22:49:44Z",
+    "title": "Arthur by RookGuard",
+    "description": "Arthur helps IT teams turn scattered security alerts into a timeline and a draft incident report. It works inside the RookGuard cybersecurity platform, within the permissions set by the operator. In French.",
+    "image_url": "https://rookguard.fr/assets/arthur/arthur-v2-c4487b2e.webp",
+    "url": "https://rookguard.fr/arthur/",
+    "category": "security-privacy",
+    "tag": "Security Incident AI",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "contact@rookguard.fr"
   }
 ]
