@@ -49241,5 +49241,19 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "contact@diybuildmath.com"
+  },
+  {
+    "id": "4caf765d-bb37-407e-8d70-a113f8069ba2",
+    "created_at": "2026-12-31T07:54:06Z",
+    "title": "Anpan Mofang",
+    "description": "Anpan Mofang helps Chinese-speaking investors check US and Hong Kong weekend reference quotes in a mini program. Its website provides illustrated guides and a calculator for converting regular global stock market hours to Beijing time.",
+    "image_url": "https://www.xmmym.top/brand.png",
+    "url": "https://www.xmmym.top/",
+    "category": "finance",
+    "tag": "Stock Market Quotes",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "silas.gao@foxmail.com"
   }
 ]
