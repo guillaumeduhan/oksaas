@@ -50823,5 +50823,33 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "support@visapacket.com"
+  },
+  {
+    "id": "6689067a-cf81-44ca-b494-060da0e04ad2",
+    "created_at": "2027-01-01T00:16:10Z",
+    "title": "PixelSteady",
+    "description": "Shopify ad tracking health checks for merchants and ecommerce agencies. Free initial scan checks the homepage and a product page for missing, duplicate or wrong-value events and broken ad landing pages. Optional paid repairs and ongoing monitoring.",
+    "image_url": "https://pixelsteady.com/static/p-logo.svg",
+    "url": "https://pixelsteady.com/",
+    "category": "ecommerce",
+    "tag": "Ad Tracking Checks",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "elonma@dotmail.com"
+  },
+  {
+    "id": "ef39f784-001c-493d-bc76-724667e4d4e0",
+    "created_at": "2027-01-01T00:34:22Z",
+    "title": "PSLScore.ai",
+    "description": "Browser-based AI face-rating tool for adults 18 and older: upload a front-facing photo for a free scan that maps 478 facial landmarks, with detection running locally in the browser. The full report is a one-time purchase.",
+    "image_url": "https://pslscore.ai/icon-512.png",
+    "url": "https://www.pslscore.ai/",
+    "category": "health",
+    "tag": "AI Face Rating",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "team@pslscore.ai"
   }
 ]
