@@ -50907,5 +50907,61 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "hello@exitmate.com.au"
+  },
+  {
+    "id": "456bea08-e30e-4954-96cb-103c1d3b4c07",
+    "created_at": "2027-01-01T01:36:46Z",
+    "title": "YaoGeJu",
+    "description": "YaoGeJu compiles source-linked Chinese drug regulatory records per molecule: filers, acceptance numbers and review status. Check free, then track changes.",
+    "image_url": "https://yaogeju.com/static/brand/apple-touch-icon.png",
+    "url": "https://yaogeju.com/en/",
+    "category": "health",
+    "tag": "Pharma Intelligence",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@yaogeju.com"
+  },
+  {
+    "id": "b853b6d3-cd48-4ec9-a4cb-d94da9fff06d",
+    "created_at": "2027-01-01T01:56:52Z",
+    "title": "Xianshe",
+    "description": "Xianshe helps workstation owners estimate the value and electricity cost of idle GPU time. Developers can also rent GPU instances by the hour or use a unified API for AI models.",
+    "image_url": "https://www.xianshe.com/favicon.ico",
+    "url": "https://www.xianshe.com/",
+    "category": "developer-tools",
+    "tag": "GPU Rental",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "xianshe12@gmail.com"
+  },
+  {
+    "id": "0173697f-6c56-456c-af14-1840ce951eea",
+    "created_at": "2027-01-01T02:10:51Z",
+    "title": "AiDaZi",
+    "description": "AiDaZi helps beginners learn touch typing on a physical keyboard, with instructions in Simplified Chinese. 12 free lessons without signing in, or sign in for pinyin and Tang poetry practice.",
+    "image_url": "https://www.aidazi.com.cn/favicon.ico",
+    "url": "https://www.aidazi.com.cn/",
+    "category": "education",
+    "tag": "Touch Typing",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "sunwave.ad.support@gmail.com"
+  },
+  {
+    "id": "a5b6f0f0-806e-490f-a1a6-00ff281abf29",
+    "created_at": "2027-01-01T02:17:20Z",
+    "title": "Loras AI",
+    "description": "Loras AI lets artists, creators and developers train custom LoRA models and fine-tuned AI models online in their browser, without downloads or a local GPU.",
+    "image_url": "https://loras.im/logo-black.png",
+    "url": "https://loras.im",
+    "category": "ai-image-video",
+    "tag": "LoRA Training",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "7w0g2qv3@mail.grokbot.com"
   }
 ]
