@@ -50851,5 +50851,61 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "team@pslscore.ai"
+  },
+  {
+    "id": "e4ed0094-0315-4fd5-b035-4bc666f34354",
+    "created_at": "2027-01-01T00:52:03Z",
+    "title": "Lodge PDF",
+    "description": "Online PDF editor with 30 tools: edit, merge, split, compress, organize, rotate, sign, protect and redact PDFs, and convert between PDF and Word, without monthly fees.",
+    "image_url": "https://lodgepdf.com/logo.svg?v=20261227",
+    "url": "https://lodgepdf.com",
+    "category": "productivity",
+    "tag": "PDF Editor",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "lodgepdfinfo@gmail.com"
+  },
+  {
+    "id": "e31cecf4-fe74-480f-9c12-09382825db37",
+    "created_at": "2027-01-01T01:15:46Z",
+    "title": "PSI to Bar Converter",
+    "description": "Free pressure converter: convert PSI to bar and bar to PSI, see kPa, MPa, mbar, atm and kg/cm2, use gauge or absolute variants, adjust precision and print charts. No account needed.",
+    "image_url": "https://www.google.com/s2/favicons?domain=psitobar.online&sz=256",
+    "url": "https://psitobar.online/",
+    "category": "calculators-utilities",
+    "tag": "Unit Converter",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "sarimaqe@gmail.com"
+  },
+  {
+    "id": "3ca00ef2-96cb-4046-9269-e78cb8890da9",
+    "created_at": "2027-01-01T01:17:50Z",
+    "title": "Launch Cradle",
+    "description": "A free list of new software launches, each one reviewed. Submit software launched in the past 90 days for free, without an account.",
+    "image_url": "https://launchcradle.com/apple-touch-icon.png",
+    "url": "https://launchcradle.com/",
+    "category": "directories",
+    "tag": "Launch Directory",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "corrections@launchcradle.com"
+  },
+  {
+    "id": "19f8fb4a-eac0-433d-acdc-55de7f3436d5",
+    "created_at": "2027-01-01T01:22:10Z",
+    "title": "Exit Mate",
+    "description": "Helps Australian small business owners privately prepare their business for sale, estimate its valuation and publish anonymous off-market listings to connect with buyers and advisers. Free plan available.",
+    "image_url": "https://exitmate.com.au/logo.svg",
+    "url": "https://exitmate.com.au",
+    "category": "business-services",
+    "tag": "Business Sales",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "hello@exitmate.com.au"
   }
 ]
