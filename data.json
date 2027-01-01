@@ -53231,5 +53231,47 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "leo.miller@architecturediagramai.com"
+  },
+  {
+    "id": "1f3862d1-802b-450a-b325-1334017a4bba",
+    "created_at": "2027-01-01T22:43:30Z",
+    "title": "AiPromptLab",
+    "description": "Free AI prompt generator and online tools, including PDF, SEO, AI image and AI video tools.",
+    "image_url": "https://aipromptlab.live/wp-content/themes/aipromptlab-clean/assets/robot.svg",
+    "url": "https://aipromptlab.live",
+    "category": "ai-writing",
+    "tag": "AI Prompt Generator",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "muhammad.fazal670@gmail.com"
+  },
+  {
+    "id": "34e0e8d8-a568-45df-adb9-973c4ae91c4f",
+    "created_at": "2027-01-01T22:52:46Z",
+    "title": "SignPencil",
+    "description": "SignPencil helps sign shops price flat panel signs from their own material, labor and setup costs, target margin and minimum order. Use the free calculator without signing in, preview the customer quote and save it as a PDF.",
+    "image_url": "https://signpencil.com/logo.png",
+    "url": "https://signpencil.com/",
+    "category": "calculators-utilities",
+    "tag": "Sign Pricing Calculator",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@signpencil.com"
+  },
+  {
+    "id": "203de11e-6466-4a78-8482-ee1ce18c68b7",
+    "created_at": "2027-01-01T23:17:49Z",
+    "title": "Snoutrait",
+    "description": "Turn a photo of your pet into a watercolour, oil painting or pop art print. Paint free portraits every day on Android without signing up.",
+    "image_url": "https://bekservice.uk/snoutrait/assets/icon-512.png",
+    "url": "https://bekservice.uk/snoutrait/",
+    "category": "ai-image-video",
+    "tag": "AI Pet Portraits",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@bekservice.uk"
   }
 ]
