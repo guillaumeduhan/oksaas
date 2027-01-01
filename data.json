@@ -51089,5 +51089,61 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "jhonhsk7@gmail.com"
+  },
+  {
+    "id": "d803f898-d4e6-44a7-9bd1-35069e8912e6",
+    "created_at": "2027-01-01T04:45:15Z",
+    "title": "Hymnote",
+    "description": "Hymnote is a free blogging platform for Christian writers. Pastors and everyday believers can publish devotionals, Bible studies and testimonies, with Bible verses shown right in the post and new posts sent to readers by email.",
+    "image_url": "https://cdn.hymnote.com/brand/favicon-192x192.png",
+    "url": "https://hymnote.com",
+    "category": "no-code",
+    "tag": "Christian Blogging",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "chaitanya@mail.hymnote.com"
+  },
+  {
+    "id": "3ff74485-a7da-48a5-abec-395601501ebe",
+    "created_at": "2027-01-01T05:01:51Z",
+    "title": "Nivala: What to Cook Today",
+    "description": "Free Android dinner-picker app for households where not everyone eats the same way. Set each person's dietary rules once (halal, vegetarian, vegan, allergens) and get three dinner picks a day from 230+ dishes. No sign-up.",
+    "image_url": "https://cdn.nivalaapp.com/web/v1/images/brand/logo.8a069a0a.webp",
+    "url": "https://www.nivalaapp.com",
+    "category": "travel-lifestyle",
+    "tag": "Dinner Planner",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "outreach@nivalaapp.com"
+  },
+  {
+    "id": "ab1cb4e6-ead0-4914-9cf0-26a0f087a7ed",
+    "created_at": "2027-01-01T05:35:25Z",
+    "title": "RGB to CMYK Converter",
+    "description": "Convert RGB, HEX and HSL to CMYK for print under SWOP v2, FOGRA39 and FOGRA29 profiles, with gamut warnings, closest Pantone matches, ASE export and batch image and PDF conversion in the browser, no uploads.",
+    "image_url": "https://www.google.com/s2/favicons?domain=rgbtocmyk.org&sz=128",
+    "url": "https://rgbtocmyk.org/",
+    "category": "design",
+    "tag": "Color Converter",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "sarimaqe@gmail.com"
+  },
+  {
+    "id": "0dd3ccf5-d292-4868-9df1-f52a693cbe59",
+    "created_at": "2027-01-01T05:35:34Z",
+    "title": "AI Play Chart",
+    "description": "A free catalogue of more than 2,000 games made with AI, with charts by genre, AI tool and platform. For players who want to find them and makers who want to be found.",
+    "image_url": "https://www.aiplaychart.com/icon-512.png",
+    "url": "https://www.aiplaychart.com/",
+    "category": "directories",
+    "tag": "AI Games",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "hello@aiplaychart.com"
   }
 ]
