@@ -53329,5 +53329,47 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "ooookii@dotmail.com"
+  },
+  {
+    "id": "cfe78860-b708-440f-a71e-4b88f62f1cd4",
+    "created_at": "2027-01-01T23:22:11Z",
+    "title": "Rust Stats",
+    "description": "Rust Stats is an independent Russian-language web app for finding servers in the survival game Rust. Browse by region and game mode, check player counts and wipe records, and follow server activity over time. The core tools are free.",
+    "image_url": "https://rust-stats.ru/logo.png",
+    "url": "https://rust-stats.ru/",
+    "category": "travel-lifestyle",
+    "tag": "Game Server Finder",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "support@rust-stats.ru"
+  },
+  {
+    "id": "99b49f21-6d5c-4c49-a744-69e250064e46",
+    "created_at": "2027-01-02T00:48:43Z",
+    "title": "TempInboxTool",
+    "description": "Free, receive-only temporary email inboxes in the browser. Read short-lived messages without signing up and use the documented API to test registration or notification flows on websites you manage.",
+    "image_url": "https://tempinboxtool.com/images/blog/TempInboxTool-logo-120.png",
+    "url": "https://tempinboxtool.com/",
+    "category": "developer-tools",
+    "tag": "Temporary Email",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "contact@tempinboxtool.com"
+  },
+  {
+    "id": "123ec1da-cad3-4e26-9cd0-488fc83a735f",
+    "created_at": "2027-01-02T01:05:03Z",
+    "title": "Student Offer",
+    "description": "Compare 46+ source-linked student software discounts, free plans and eligibility requirements across 9 categories, instead of digging through expired promo codes.",
+    "image_url": "https://studentoffer.org/apple-touch-icon.png",
+    "url": "https://studentoffer.org/",
+    "category": "education",
+    "tag": "Student Discounts",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "t30938957@gmail.com"
   }
 ]
