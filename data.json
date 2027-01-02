@@ -54805,7 +54805,7 @@
     "created_at": "2027-01-02T12:43:27Z",
     "title": "SpoolNook",
     "description": "Free compatibility checker for 3D printer filament refills and reusable spools. Check fit by brand, model and generation for Bambu Lab, SUNLU, eSUN, Polymaker and Prusament, with dimensions, feeder limits, adapters, guides and a 3D printing shop.",
-    "image_url": "https://spoolnook.com/favicon.ico",
+    "image_url": "https://spoolnook.com/favicon.svg",
     "url": "https://spoolnook.com/",
     "category": "calculators-utilities",
     "tag": "3D Printing",
