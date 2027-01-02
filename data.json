@@ -53273,5 +53273,61 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "support@bekservice.uk"
+  },
+  {
+    "id": "27d1654d-8b8a-4f6a-9532-733160f0d796",
+    "created_at": "2027-01-02T00:00:25Z",
+    "title": "RemesaXML",
+    "description": "RemesaXML helps Spanish associations and clubs turn Excel or CSV lists into SEPA payment files. Treasurers can check IBANs and catch duplicate entries in their browser.",
+    "image_url": "https://remesaxml.com/icono-512.png",
+    "url": "https://remesaxml.com/",
+    "category": "finance",
+    "tag": "SEPA File Generator",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "hola@remesaxml.com"
+  },
+  {
+    "id": "7bb0564f-db26-4176-a5f8-85498f53e922",
+    "created_at": "2027-01-02T00:12:18Z",
+    "title": "Lovevoice",
+    "description": "Free AI voice generator that turns text or uploaded files into natural-sounding speech. Nearly 300 voices in 70+ languages, adjustable rate and pitch, MP3 download. Also has TXT and PDF to speech, file transcription and commercial-use rights.",
+    "image_url": "https://lovevoice.ai/logo.png",
+    "url": "https://lovevoice.ai/",
+    "category": "ai-image-video",
+    "tag": "AI Voice Generator",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "jhonhsk7@gmail.com"
+  },
+  {
+    "id": "ccd211e6-c4f9-49a9-8c52-15903bd6e3cf",
+    "created_at": "2027-01-02T00:18:03Z",
+    "title": "larkry",
+    "description": "larkry asks ChatGPT, Perplexity, Gemini and Claude the questions your buyers ask, every week, and shows whether your business is named. Built for small and local businesses; paid plans include fix briefs for the gaps.",
+    "image_url": "https://larkry.com/apple-touch-icon.png",
+    "url": "https://larkry.com",
+    "category": "marketing-seo",
+    "tag": "AI Search Visibility",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "hello@larkry.com"
+  },
+  {
+    "id": "47d381cb-9366-48f0-acbe-d61bfc88633a",
+    "created_at": "2027-01-02T00:32:37Z",
+    "title": "HeySlides",
+    "description": "HeySlides helps app marketers and creators make TikTok and Instagram carousels from reference templates, AI-assisted copy and their own screenshots. Edit slides and export images in a ZIP. Free to browse; new generations start at $9/month.",
+    "image_url": "https://heyslides.app/favicon-48.png?v=2",
+    "url": "https://heyslides.app/",
+    "category": "social-media",
+    "tag": "Carousel Maker",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "ooookii@dotmail.com"
   }
 ]
