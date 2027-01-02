@@ -53637,5 +53637,61 @@
     "is_featured": false,
     "likes_count": 0,
     "email": "support@probeli.ai"
+  },
+  {
+    "id": "b69628ab-c818-4ca5-a355-ce3e1193aeb6",
+    "created_at": "2027-01-02T04:19:00Z",
+    "title": "New Year Bingo Card",
+    "description": "Turn New Year's resolutions into a printable 5×5 game. Pick 22 goals, share a snapshot with friends, and mark squares in your browser as you go. Free PDF and PNG exports, no signup. Optional paid themes.",
+    "image_url": "https://img.newyearbingocard.app/s_6n2n0v3u2h4317/icon-192.5c0218ba8c.png",
+    "url": "https://newyearbingocard.app/",
+    "category": "calculators-utilities",
+    "tag": "Goals Bingo Card",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "contact@newyearbingocard.app"
+  },
+  {
+    "id": "d9a37d39-af0c-4588-a5e6-d83960f5bab7",
+    "created_at": "2027-01-02T04:23:12Z",
+    "title": "Yarduno",
+    "description": "Yarduno gives container yard, trailer parking, and drop yard operators a unified English/French SaaS workspace for gate check-ins, occupancy tracking, and recurring storage invoicing.",
+    "image_url": "https://yarduno.com/en/apple-icon?944fbbfc44a1118c",
+    "url": "https://yarduno.com/",
+    "category": "business-services",
+    "tag": "Yard Management",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "z.seo.jobs@gmail.com"
+  },
+  {
+    "id": "7fef1d02-671d-4dc8-865d-64260766ebd6",
+    "created_at": "2027-01-02T04:24:54Z",
+    "title": "HopSites",
+    "description": "HopSites is a bookmark manager with a built-in browser for iPhone, iPad and Mac. Save favourite websites in Spaces, hop between sites without losing your place, and sync via iCloud with no account or tracking.",
+    "image_url": "https://fromhaz.com/img/hopsites-manager.e438c695.webp",
+    "url": "https://fromhaz.com/hopsites",
+    "category": "productivity",
+    "tag": "Bookmark Manager",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "hassan@fromhaz.com"
+  },
+  {
+    "id": "b78058f8-496e-4f6d-aad7-d8b829a0edd6",
+    "created_at": "2027-01-02T04:32:20Z",
+    "title": "Scorenaut",
+    "description": "Scorenaut is a web app for SAT and ACT practice. A student's account keeps their missed questions, a study plan, and their league and duel results in one place. It's free until July 1, 2027, and paid features will come after that.",
+    "image_url": "https://scorenaut.com/apple-icon.png",
+    "url": "https://scorenaut.com",
+    "category": "education",
+    "tag": "SAT & ACT Practice",
+    "is_promoted": false,
+    "is_featured": false,
+    "likes_count": 0,
+    "email": "scorenaut.com@gmail.com"
   }
 ]
